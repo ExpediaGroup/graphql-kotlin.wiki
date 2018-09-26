@@ -13,3 +13,4 @@
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLIgnore)
   * [@GraphQLDescription](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLDescription)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@Deprecated)
+* [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
