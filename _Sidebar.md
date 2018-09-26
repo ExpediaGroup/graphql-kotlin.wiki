@@ -1,4 +1,5 @@
 * [Home](https://github.com/ExpediaDotCom/graphql-kotlin/wiki)
+* [Getting Started](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Getting-Started)
 * Writing schemas with Kotlin
   * [Basics](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Basics)
   * [Types](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Types)
