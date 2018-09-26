@@ -1,6 +1,6 @@
 GraphQL schemas can have fields marked as deprecated. Instead of creating a custom annotation, `graphql-kotlin` just looks for the `kotlin.Deprecated` annotation and will use the message for the deprecated reason.
 
-```
+```kotlin
 class SimpleQuery {
   @Deprecated(message = "this query is deprecated", replaceWith = ReplaceWith("shinyNewQuery"))
   @GraphQLDescription("old query that should not be used always returns false")
