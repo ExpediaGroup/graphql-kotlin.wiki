@@ -14,3 +14,5 @@
   * [@GraphQLDescription](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLDescription)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@Deprecated)
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
+* Query Execution
+* Subscriptions
