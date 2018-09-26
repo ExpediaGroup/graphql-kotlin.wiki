@@ -62,3 +62,32 @@ type TopLevelQuery {
   generateList: [Int!]!
 }
 ```
+
+## Nullability
+
+Both GraphQL and Kotlin have nullable as a marked typed so we can generated null safe schemas.
+
+```kotlin
+class SimpleQuery {
+  fun generateNullableNumber(): Int? {
+    val num = Random().nextInt(100)
+    return if (num < 50) num else null
+  }
+
+  fun generateNumber(): Int = Random().nextInt(100)
+}
+```
+
+The above Kotlin code would produce the following GraphQL schema:
+
+```graphql
+schema {
+  query: TopLevelQuery
+}
+
+type TopLevelQuery {
+  generateNullableNumber: Int
+
+  generateNumber: Int!
+}
+```
