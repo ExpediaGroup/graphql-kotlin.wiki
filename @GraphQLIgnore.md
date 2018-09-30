@@ -9,11 +9,7 @@ class SimpleQuery {
 
   private fun privateFunctionsAreNotVisible() = "ignored private function"
 
-  fun doSomething(
-    value: Int
-  ): Boolean {
-    return true
-  }
+  fun doSomething(value: Int): Boolean = true
 }
 ```
 
