@@ -10,12 +10,8 @@ class WidgetQuery {
 }
 
 class SimpleMutation: Mutation {
-
-  private val data: MutableList<String> = mutableListOf()
-
   fun addToList(entry: String): MutableList<String> {
-    data.add(entry)
-    return data
+    // some logic goes here
   }
 }
 ```
