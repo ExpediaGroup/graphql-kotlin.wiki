@@ -1,4 +1,4 @@
-Functions returning interfaces will automatically expose all the types implementing this interface that are available on the classpath.
+Functions returning interfaces will automatically expose all the types implementing this interface that are available on the classpath. Due to the GraphQL distinction between interface and a union type, interfaces need to specify at least one common field (property or a function).
 
 ```kotlin
 interface Animal {
