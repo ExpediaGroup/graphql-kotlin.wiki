@@ -1,7 +1,5 @@
 For the most part, `graphql-kotlin` can directly map most Kotlin "primitive" types to standard GraphQL scalar types:
 
-## Scalars
-
 | Kotlin Type         | GraphQL Type |
 |---------------------|--------------|
 | `kotlin.Int`        | `Int`        |
