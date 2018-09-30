@@ -25,6 +25,7 @@ compile(group: 'com.expedia.www', artifact: 'graphql-kotlin', version: '0.0.10')
 ```kotlin
 import graphql.schema.GraphQLSchema
 import com.expedia.graphql.toSchema
+import com.expedia.graphql.TopLevelObjectDef
 
 class Query {
   fun getNumber() = 1
@@ -36,6 +37,10 @@ val schema: GraphQLSchema = toSchema(listOf(TopLevelObjectDef(Query())))
 generates a `GraphQLSchema` with IDL that looks like this:
 
 ```graphql
+schema {
+  query: TopLevelQuery
+}
+
 type TopLevelQuery {
   getNumber: Int!
 }
