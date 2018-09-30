@@ -2,7 +2,8 @@
 * [Getting Started](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Getting-Started)
 * Writing schemas with Kotlin
   * [Basics](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Basics)
-  * [Types](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Types)
+  * [Scalars](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Scalars)
+  * [Lists](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Lists)
   * [Fields](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields)
   * [Arguments](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Arguments)
   * [Enums](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Enums)
