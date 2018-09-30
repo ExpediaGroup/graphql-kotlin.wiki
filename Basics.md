@@ -25,7 +25,7 @@ schema {
 }
 
 type TopLevelQuery {
-    widgetById(id: Int!): Widget
+  widgetById(id: Int!): Widget
 }
 
 type TopLevelMutation {
@@ -33,4 +33,4 @@ type TopLevelMutation {
 }
 ```
 
-Any `public` functions defined on a query or mutation Kotlin class will be translated into GraphQL fields on the object type. `toSchema` will recursively use Kotlin reflection to generate all object types, fields, arguments and enums.
+Any `public` functions defined on a query or mutation Kotlin class will be translated into GraphQL fields on the object type. `toSchema` will then recursively apply Kotlin reflection on the specified queries and mutations to generate all remaining object types, their fields, function arguments and enums.
