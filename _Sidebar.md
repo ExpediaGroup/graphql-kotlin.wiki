@@ -18,3 +18,4 @@
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
 * Query Execution
 * Subscriptions
+* [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
