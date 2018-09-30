@@ -37,7 +37,7 @@ class PolymorphicQuery {
 }
 ```
 
-Code above will produce the following GraphQL code
+Code above will produce the following GraphQL schema
 
 ```graphql
 interface Animal {
