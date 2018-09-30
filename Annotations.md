@@ -3,4 +3,4 @@
 * [@GraphQLContext](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLContext) - autowire `GraphQLContext from the environment
 * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLIgnore) - excludes field from the GraphQL schema
 * [@GraphQLDescription](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLDescription) - provides description for a GraphQL field
-* [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@Deprecated) - applies `@deprecated` directive on the field
+* Kotlin built in [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@Deprecated) - applies `@deprecated` directive on the field
