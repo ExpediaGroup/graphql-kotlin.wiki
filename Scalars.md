@@ -1,0 +1,39 @@
+For the most part, `graphql-kotlin` can directly map most Kotlin "primitive" types to standard GraphQL scalar types:
+
+## Scalars
+
+| Kotlin Type         | GraphQL Type |
+|---------------------|--------------|
+| `kotlin.Int`        | `Int`        |
+| `kotlin.Long`       | `Long`       |
+| `kotlin.Short`      | `Short`      |
+| `kotlin.Float`      | `Float`      |
+| `kotlin.Double`     | `Float`      |
+| `kotlin.BigInteger` | `BigInteger` |
+| `kotlin.BigDecimal` | `BigDecimal` |
+| `kotlin.Char`       | `Char`       |
+| `kotlin.String`     | `String`     |
+| `kotlin.Boolean`    | `Boolean`    |
+
+`graphql-kotlin` also ships with a few extension scalar types:
+
+## Custom Scalars
+
+By default, `graphql-kotlin` uses Kotlin reflections to generate all schema objects. If you want to apply custom behavior to the objects, you can also define your own custom scalars. Custom scalars have to be explicitly added to the schema through `com.expedia.graphql.schema.hooks.SchemaGeneratorHooks`. Example usage
+
+```kotlin
+class CustomSchemaGeneratorHooks: NoopSchemaGeneratorHooks() {
+
+  override fun willGenerateGraphQLType(type: KType): GraphQLType? = when (type.classifier as? KClass<*>) {
+    UUID::class -> graphqlUUIDType
+    else -> null
+  }
+}
+
+val graphqlUUIDType = GraphQLScalarType("UUID",
+    "A type representing a formatted java.util.UUID",
+    object: Coercing<UUID, String> { ... }
+)
+```
+
+Once the scalars are registered you can use them anywhere in the schema as regular objects.
