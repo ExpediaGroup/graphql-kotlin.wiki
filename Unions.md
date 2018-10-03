@@ -3,24 +3,15 @@ Marker interfaces (i.e. interfaces without any common fields) are exposed as Gra
 ```kotlin
 interface BodyPart
 
-enum class BodyType {
-    HAND,
-    LEG
-}
+data class LeftHand(val field: String): BodyPart
 
-class Hand: BodyPart {
-    fun write(): String = "writing"
-}
-
-class Leg: BodyPart {
-    fun walk(): String = "walking"
-}
+data class RightHand(val property: Int): BodyPart
 
 class PolymorphicQuery {
-    fun bodyPart(type: BodyType): BodyPart? = when(type) {
-        BodyType.HAND -> Hand()
-        BodyType.LEG -> Leg()
-        else -> null
+    @GraphQLDescription("this query can return either a RightHand or a LeftHand as part of the union of both type")
+    fun whichHand(whichHand: String): BodyPart = when(whichHand) {
+        "right" -> RightHand(12)
+        else -> LeftHand("hello world")
     }
 }
 ```
@@ -28,22 +19,20 @@ class PolymorphicQuery {
 The above will generate following GraphQL schema
 
 ```graphql
-union BodyPart = Hand | Leg
+union BodyPart = LeftHand | RightHand
 
-enum BodyType {
-  HAND
-  LEG
+type LeftHand {
+  field: String!
 }
 
-type Hand {
-  write: String!
-}
-
-type Leg {
-  walk: String!
+type RightHand {
+  property: Int!
 }
 
 type TopLevelQuery {
-  bodyPart(type: BodyType!): BodyPart
+  """
+  this query can return either a RightHand or a LeftHand as part of the union of both type
+  """
+  whichHand(whichHand: String!): BodyPart!
 }
 ```
