@@ -2,6 +2,7 @@
 * [Getting Started](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Getting-Started)
 * Writing schemas with Kotlin
   * [Basics](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Basics)
+  * [Generator Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
   * [Scalars](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Scalars)
   * [Nullability](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nullability)
   * [Lists](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Lists)
