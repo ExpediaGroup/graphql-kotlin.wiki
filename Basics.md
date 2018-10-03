@@ -2,16 +2,16 @@
 
 `toSchema` requires a list of objects for both queries and mutations to be included in the GraphQL schema.
 
-A query type is simply a Kotlin class that specifies *fields*, which can be functions or properties:
+A query type is simply a Kotlin class that specifies **fields**, which can be functions or properties:
 
 ```kotlin
-class WidgetQuery: Query {
+class WidgetQuery {
   fun widgetById(id: Int): Widget? {
     // grabs widget from a data source
   } 
 }
 
-class WidgetMutation: Mutation {
+class WidgetMutation {
   fun saveWidget(value: String): Widget {
     // some logic goes here
   }
