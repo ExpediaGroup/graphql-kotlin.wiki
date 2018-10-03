@@ -1,16 +1,18 @@
-`toSchema` requires a list of `TopLevelObjectDef` objects for both queries and mutations to be included in the GraphQL schema.
+`graphql-kotlin` exposes a function, `toSchema`. You can see the current implementation in [toSchema.kt](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/toSchema.kt).
+
+`toSchema` requires a list of objects for both queries and mutations to be included in the GraphQL schema.
 
 A query type is simply a Kotlin class that specifies *fields*, which can be functions or properties:
 
 ```kotlin
-class WidgetQuery {
+class WidgetQuery: Query {
   fun widgetById(id: Int): Widget? {
     // grabs widget from a data source
   } 
 }
 
-class SimpleMutation: Mutation {
-  fun addToList(entry: String): MutableList<String> {
+class WidgetMutation: Mutation {
+  fun saveWidget(value: String): Widget {
     // some logic goes here
   }
 }
@@ -29,8 +31,8 @@ type TopLevelQuery {
 }
 
 type TopLevelMutation {
-  addToList(entry: String!): [String!]!
+  saveWidget(value: String!): Widget!
 }
 ```
 
-Any `public` functions defined on a query or mutation Kotlin class will be translated into GraphQL fields on the object type. `toSchema` will then recursively apply Kotlin reflection on the specified queries and mutations to generate all remaining object types, their fields, function arguments and enums.
+Any `public` functions defined on a query or mutation Kotlin class will be translated into GraphQL fields on the object type. `toSchema` will then recursively apply Kotlin reflection on the specified queries and mutations to generate all remaining object types, their properties, functions, and function arguments.
