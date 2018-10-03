@@ -2,7 +2,6 @@
 * [Getting Started](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Getting-Started)
 * Writing schemas with Kotlin
   * [Basics](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Basics)
-  * [Generator Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
   * [Scalars](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Scalars)
   * [Nullability](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nullability)
   * [Lists](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Lists)
@@ -11,6 +10,8 @@
   * [Enums](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Enums)
   * [Interfaces](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Interfaces)
   * [Unions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Unions)
+* [Generator Configuration](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
+  * [Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
 * [Annotations](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Annotations)
   * [@GraphQLContext](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLContext)
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLIgnore)
