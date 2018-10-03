@@ -17,7 +17,10 @@ For the most part, `graphql-kotlin` can directly map most Kotlin "primitive" typ
 
 ## Custom Scalars
 
-By default, `graphql-kotlin` uses Kotlin reflections to generate all schema objects. If you want to apply custom behavior to the objects, you can also define your own custom scalars. Custom scalars have to be explicitly added to the schema through `com.expedia.graphql.schema.hooks.SchemaGeneratorHooks`. Example usage
+By default, `graphql-kotlin` uses Kotlin reflections to generate all schema objects. If you want to apply custom behavior to the objects, you can also define your own custom scalars. Custom scalars have to be explicitly added to the schema through `SchemaGeneratorHooks.willGenerateGraphQLType`. See more info in the [Generator Configuration Wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
+
+
+Example usage
 
 ```kotlin
 class CustomSchemaGeneratorHooks: NoopSchemaGeneratorHooks() {
