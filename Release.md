@@ -1,0 +1,3 @@
+- Edit pom.xml and bump the `<version>` to the desired `<version>${newVersion}-SNAPSHOT</version>
+- Commit and push to master or merge a PR
+- Draft a new release tagging the master commit from the previous step
