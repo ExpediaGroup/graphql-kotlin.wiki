@@ -1,3 +1,3 @@
-- Edit pom.xml and bump the `<version>` to the desired `<version>${newVersion}-SNAPSHOT</version>
-- Commit and push to master or merge a PR
-- Draft a new release tagging the master commit from the previous step
+- The `pom.xml` should already be `<version>${currentDevVersion}-SNAPSHOT</version>
+- Draft a new release and tag the commit you want to release
+- Push a commit to/Merge a PR into master that bumps `<version>${nextDevVersion>-SNAPSHOT</version>`
