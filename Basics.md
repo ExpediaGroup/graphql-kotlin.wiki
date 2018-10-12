@@ -5,6 +5,8 @@
 A query type is simply a Kotlin class that specifies **fields**, which can be functions or properties:
 
 ```kotlin
+data class Widget(val id: Int, val value: String)
+
 class WidgetQuery {
   fun widgetById(id: Int): Widget? {
     // grabs widget from a data source
@@ -32,6 +34,11 @@ type TopLevelQuery {
 
 type TopLevelMutation {
   saveWidget(value: String!): Widget!
+}
+
+type Widget {
+  id: Int!
+  value: String!
 }
 ```
 
