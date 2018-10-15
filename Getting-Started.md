@@ -48,7 +48,13 @@ type TopLevelQuery {
 
 The `GraphQLSchema` generated can be used to expose a GraphQL API endpoint.
 
-## Class `TopLevelObjectDef`
+### `toSchema`
+
+This function accepts three arguments: `queries`, `mutations`, and `config`. The `queries` and `mutations` are a list of `TopLevelObjectDef`. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
+
+You can see the function definition [in the source](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/toSchema.kt)
+
+### Class `TopLevelObjectDef`
 
 `toSchema` uses Kotlin reflection to build a GraphQL schema from given classes using `graphql-java`'s schema builder. We don't just pass a `KClass` though, we have to actually pass an object, because the functions on the object are transformed into the query or mutation's data fetchers. In most cases, a `TopLevelObjectDef` can be constructed with just an object:
 
