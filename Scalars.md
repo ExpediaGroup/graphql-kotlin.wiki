@@ -13,7 +13,6 @@ For the most part, `graphql-kotlin` can directly map most Kotlin "primitive" typ
 | `kotlin.String`     | `String`     |
 | `kotlin.Boolean`    | `Boolean`    |
 
-`graphql-kotlin` also ships with a few extension scalar types:
 
 ## Custom Scalars
 
