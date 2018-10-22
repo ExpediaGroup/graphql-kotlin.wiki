@@ -8,15 +8,17 @@ With Maven:
 <dependency>
   <groupId>com.expedia.www</groupId>
   <artifactId>graphql-kotlin</artifactId>
-  <version>0.0.10</version>
+  <version>${latestVersion}</version>
 </dependency>
 ```
 
 With Gradle:
 
 ```groovy
-compile(group: 'com.expedia.www', artifact: 'graphql-kotlin', version: '0.0.10')
+compile(group: 'com.expedia.www', artifact: 'graphql-kotlin', version: ${latestVersion})
 ```
+
+You can see the lastest version in [Maven Central](https://search.maven.org/artifact/com.expedia.www/graphql-kotlin)
 
 ## Generating a schema
 
