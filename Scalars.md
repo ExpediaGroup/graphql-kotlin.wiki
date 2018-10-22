@@ -1,4 +1,4 @@
-For the most part, `graphql-kotlin` can directly map most Kotlin "primitive" types to standard GraphQL scalar types:
+`graphql-kotlin` can directly map most Kotlin "primitive" types to standard GraphQL scalar types:
 
 | Kotlin Type         | GraphQL Type |
 |---------------------|--------------|
