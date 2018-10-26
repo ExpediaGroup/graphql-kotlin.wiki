@@ -6,7 +6,6 @@
   * [Nullability](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nullability)
   * [Lists](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Lists)
   * [Fields](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields)
-  * [Input](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Input)
   * [Arguments](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Arguments)
   * [Enums](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Enums)
   * [Interfaces](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Interfaces)
