@@ -15,7 +15,7 @@ With Maven:
 With Gradle:
 
 ```groovy
-compile(group: 'com.expedia.www', artifact: 'graphql-kotlin', version: ${latestVersion})
+compile(group: 'com.expedia.www', name: 'graphql-kotlin', version: "$latestVersion")
 ```
 
 You can see the lastest version in [Maven Central](https://search.maven.org/artifact/com.expedia.www/graphql-kotlin)
