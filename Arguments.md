@@ -95,3 +95,7 @@ Kotlin requires variables/values to be initialized upon their declaration either
 ```
 
 NOTE: Non nullable input fields will always require users to specify the value regardless whether default Kotlin value is provided or not.
+
+### Default values
+
+Currently it is not supported. See issue [53](https://github.com/ExpediaDotCom/graphql-kotlin/issues/53) for more details
