@@ -1,1 +1,1 @@
-TODO
+See https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives
