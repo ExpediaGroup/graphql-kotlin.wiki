@@ -9,4 +9,4 @@ If you encounter any problems using this library please open up a new [Issue](ht
 
 Additional resources
 * [GraphQL](https://graphql.org/)
-* [graphql-java](https://graphql-java.readthedocs.io/en/latest/).
+* [graphql-java](https://www.graphql-java.com/documentation/).
