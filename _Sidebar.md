@@ -16,8 +16,9 @@
   * [@GraphQLContext](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLContext)
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLIgnore)
   * [@GraphQLDescription](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLDescription)
+  * [@GraphQLDirective]()
+  * [@GraphQLID]()
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@Deprecated)
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
-* Query Execution
 * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
