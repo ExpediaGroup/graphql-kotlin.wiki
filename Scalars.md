@@ -13,6 +13,10 @@
 | `kotlin.String`     | `String`     |
 | `kotlin.Boolean`    | `Boolean`    |
 
+## ID
+
+GraphQL supports a the scalar type ID, a unique identifier that is not intended to be human readable. ID's are serialized in the same way as a String but internally can be represented as `String`, `Int`, `Long` or `UUID`. To mark given field as an ID field you have to annotate it with `@GraphQLID` annotation. See [wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLID) for more details.
+
 
 ## Custom Scalars
 
