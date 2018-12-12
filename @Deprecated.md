@@ -1,4 +1,4 @@
-GraphQL schemas can have fields marked as deprecated. Instead of creating a custom annotation, `graphql-kotlin` just looks for the `kotlin.Deprecated` annotation and will use the message for the deprecated reason.
+GraphQL schemas can have fields marked as deprecated. Instead of creating a custom annotation, `graphql-kotlin` just looks for the `kotlin.Deprecated` annotation and will use that annotation message for the deprecated reason.
 
 ```kotlin
 class SimpleQuery {
@@ -20,7 +20,7 @@ schema {
 
 type TopLevelQuery {
 
-  """DEPRECATED: old query that should not be used always returns false"""
+  """old query that should not be used always returns false"""
   simpleDeprecatedQuery: Boolean! @deprecated(reason: "this query is deprecated, replace with shinyNewQuery")
 
   """new query that always returns true"""
@@ -28,4 +28,4 @@ type TopLevelQuery {
 }
 ```
 
-While you can deprecate any fields/methods in your code, GraphQL only supports deprecation directive on the queries, mutations and output types. All deprecated objects will have "DEPRECATED" prefix in their description.
+While you can deprecate any fields/methods in your code, GraphQL only supports deprecation directive on the queries, mutations and output types.
