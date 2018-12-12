@@ -30,9 +30,41 @@ Directives can be added to various places in the schema, to see the full list se
 
 **Note that GraphQL directives are currently not available through introspection**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details.
 
+## Customizing Behavior
+
+Directives allow you to customize the behavior of your schema based on some predefined conditions. Common use cases involve limiting functionality based on the user authentication and authorization. You can modify the default behavior of your GraphQLTypes by applying corresponding `SchemaDirectiveWiring` in your custom implementation of `SchemaGeneratorHooks#onRewireGraphQLType`. 
+
+Example of directive that converts field to lowercase
+
+```kotlin
+@GraphQLDirective(
+        name = "Lowercase",
+        description = "Modifies the field to lowercase",
+        locations = [FIELD, FIELD_DEFINITION]
+)
+annotation class LowercaseDirective
+
+class LowercaseDirectiveWiring : SchemaDirectiveWiring {
+
+    override fun onField(environment: SchemaDirectiveWiringEnvironment<GraphQLFieldDefinition>): GraphQLFieldDefinition {
+        val field = environment.element
+        val originalDataFetcher: DataFetcher<Any> = field.dataFetcher
+
+        val lowerCaseFetcher = DataFetcher<String> { dataEnv ->
+            originalDataFetcher.get(dataEnv).toString().toLowerCase()
+        }
+        return field.transform { it.dataFetcher(lowerCaseFetcher) }
+    }
+}
+```
+
+While you can manually register all the runtime wiring to the corresponding GraphQL types, we recommend the usage of our [SchemaDirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/generator/directive/DirectiveWiringHelper.kt) to simplify integrations. 
+
+
+For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
+
 ## Naming Convention
 
-As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute.
-If this value is not specified like an empty string, the directive name will be the name of the annotated annotation (eg: `AwesomeDirective`). 
+As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute. If this value is not specified, like an empty string, the directive name will be the name of the annotated annotation (eg: `AwesomeDirective`). 
 
 For more readibility, the name used by the schema will be decapitalized so `Awesome` becomes `awesome` and `AwesomeDirective` would be `awesomeDirective`.
