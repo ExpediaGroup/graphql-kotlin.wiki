@@ -37,11 +37,7 @@ Directives allow you to customize the behavior of your schema based on some pred
 Example of directive that converts field to lowercase
 
 ```kotlin
-@GraphQLDirective(
-        name = "Lowercase",
-        description = "Modifies the field to lowercase",
-        locations = [FIELD, FIELD_DEFINITION]
-)
+@GraphQLDirective(name = "lowercase", description = "Modifies the string field to lowercase")
 annotation class LowercaseDirective
 
 class LowercaseDirectiveWiring : SchemaDirectiveWiring {
@@ -58,7 +54,21 @@ class LowercaseDirectiveWiring : SchemaDirectiveWiring {
 }
 ```
 
-While you can manually register all the runtime wiring to the corresponding GraphQL types, we recommend the usage of our [SchemaDirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/generator/directive/DirectiveWiringHelper.kt) to simplify integrations. 
+While you can manually apply all the runtime wiring to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [SchemaDirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/generator/directive/DirectiveWiringHelper.kt) together with custom [WiringFactory](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/idl/WiringFactory.java) to simplify integrations. You can also utilize `SchemaDirectiveWiringHelper` with manual `SchemaDirectiveWiring` overrides that will take precedence over the wiring factory. 
+
+```kotlin
+class CustomSchemaGeneratorHooks(directiveWiringHelper: DirectiveWiringHelper) : SchemaGeneratorHooks {
+ 
+    override fun onRewireGraphQLType(type: KType, generatedType: GraphQLType): GraphQLType {
+        return directiveWiringHelper.onWire(generatedType)
+    }
+}
+
+val directiveWiringHelper = DirectiveWiringHelper(manualWiring = mapOf("lowercase" to LowercaseDirectiveWiring()))
+val schemaGeneratorConfig = SchemaGeneratorConfig(hooks = CustomSchemaGeneratorHooks(directiveWiringHelper))
+        
+val schema = toSchema(queries = queries, config = schemaGeneratorConfig)
+```
 
 
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
