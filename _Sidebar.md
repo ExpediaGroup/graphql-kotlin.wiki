@@ -22,3 +22,5 @@
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
 * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
+* Contributors
+  * [Releasing a new version](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Release)
