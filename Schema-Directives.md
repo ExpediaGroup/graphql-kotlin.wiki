@@ -70,7 +70,8 @@ val schemaGeneratorConfig = SchemaGeneratorConfig(hooks = CustomSchemaGeneratorH
 val schema = toSchema(queries = queries, config = schemaGeneratorConfig)
 ```
 
-
+**NOTE: `graphql-kotlin` prioritizes manual wiring overrides over the wirings provided by the `WiringFactory`. This is a different behavior than `graphql-java` which will first attempt to use `WiringFactory` and then fallback to manual overrides.**
+ 
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
 
 ## Naming Convention
