@@ -40,7 +40,7 @@ class WidgetMutation {
 
 @GraphQLDescription("A useful widget")
 data class Widget(
-    @property:GraphQLDescription("The widget's value that can be null")
+    @GraphQLDescription("The widget's value that can be null")
     var value: Int? = nul
 ) {
     @GraphQLDescription("returns original value multiplied by target OR null if original value was null")
