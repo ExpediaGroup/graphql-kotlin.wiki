@@ -11,7 +11,7 @@ GraphQL supports a the scalar type `ID`, a unique identifier which is serialized
 
 ```kotlin
 data class Person(
-  @property:GraphQLID
+  @GraphQLID
   val id: String,
   val name: String
 )
