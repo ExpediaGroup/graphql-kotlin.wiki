@@ -1,3 +1,4 @@
-- The `pom.xml` should already be `<version>${currentDevVersion}-SNAPSHOT</version>
+- The `pom.xml` should already be `<version>${currentDevVersion}-SNAPSHOT</version>`
 - Draft a new release and tag the commit you want to release
-- Push a commit to/Merge a PR into master that bumps `<version>${nextDevVersion>-SNAPSHOT</version>`
+  - https://github.com/ExpediaDotCom/graphql-kotlin/releases
+- Push a commit to/Merge a PR into master that bumps `<version>${nextDevVersion}-SNAPSHOT</version>`
