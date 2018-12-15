@@ -17,6 +17,21 @@
 
 GraphQL supports a the scalar type ID, a unique identifier that is not intended to be human readable. ID's are serialized in the same way as a String but internally can be represented as `String`, `Int`, `Long` or `UUID`. To mark given field as an ID field you have to annotate it with `@GraphQLID` annotation. See [wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLID) for more details.
 
+## Primitive Arrays
+
+graphql-kotlin supports the following primitive array types, by auto-boxing them back their classes, and maps them to a Kotlin list, then does the conversion of the type as normal.
+
+| Kotlin Type           |
+|-----------------------|
+| `kotlin.IntArray`     |
+| `kotlin.LongArray`    |
+| `kotlin.ShortArray`   |
+| `kotlin.FloatArray`   |
+| `kotlin.DoubleArray`  |
+| `kotlin.CharArray`    |
+| `kotlin.BooleanArray` |
+
+
 
 ## Custom Scalars
 
