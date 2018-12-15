@@ -26,7 +26,7 @@ By default, `graphql-kotlin` uses Kotlin reflections to generate all schema obje
 Example usage
 
 ```kotlin
-class CustomSchemaGeneratorHooks: SchemaGeneratorHooks {
+class CustomSchemaGeneratorHooks : SchemaGeneratorHooks {
 
   override fun willGenerateGraphQLType(type: KType): GraphQLType? = when (type.classifier as? KClass<*>) {
     UUID::class -> graphqlUUIDType
