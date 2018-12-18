@@ -16,7 +16,7 @@
   * [@GraphQLContext](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLContext)
   * [@GraphQLDescription](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#documenting-fields)
   * [@GraphQLDirective](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
-  * [@GraphQLID](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLID)
+  * [@GraphQLID](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Scalars#id)
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#excluding-fields-from-schema)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields)
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
