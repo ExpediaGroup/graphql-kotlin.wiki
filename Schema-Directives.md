@@ -29,6 +29,10 @@ Directives can be added to various places in the schema, to see the full list se
 
 **Note that GraphQL directives are currently not available through introspection**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details.
 
+## Naming Convention
+
+As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute which should follow Lower Camel Case format. If this value is not specified, the directive name will default to the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective` in the example above).
+
 ## Customizing Behavior
 
 Directives allow you to customize the behavior of your schema based on some predefined conditions. Common use cases involve limiting functionality based on the user authentication and authorization. You can modify the default behavior of your GraphQLTypes by applying corresponding `SchemaDirectiveWiring` in your custom implementation of `SchemaGeneratorHooks#onRewireGraphQLType`. 
@@ -69,11 +73,13 @@ val schemaGeneratorConfig = SchemaGeneratorConfig(hooks = CustomSchemaGeneratorH
 val schema = toSchema(queries = queries, config = schemaGeneratorConfig)
 ```
 
+While providing directives on different schema elements you will be able to modify the underlying GraphQL types. Keep in mind though that data fetchers are used to resolve the fields so only field directives (and by association their arguments directives) can modify runtime behavior based on the context and user input.
+
 **NOTE: `graphql-kotlin` prioritizes manual wiring overrides over the wirings provided by the `WiringFactory`. This is a different behavior than `graphql-java` which will first attempt to use `WiringFactory` and then fallback to manual overrides.**
  
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
 
-### Applying multiple directives
+## Directive chaining
 
 Directives are applied in the order annotations are declared on the given object. Given
 
@@ -87,8 +93,4 @@ Directives are applied in the order annotations are declared on the given object
 
 `Directive1` will be applied first followed by the `Directive2`. 
 
-Explicit ordering of directive is currently not supported. See [#95](https://github.com/ExpediaDotCom/graphql-kotlin/issues/95) for details.
-
-## Naming Convention
-
-As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute. If this value is not specified, like an empty string, the directive name will be the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective`).
+Explicit ordering of directives is currently not supported. See [#95](https://github.com/ExpediaDotCom/graphql-kotlin/issues/95) for details.
