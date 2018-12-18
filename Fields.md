@@ -1,17 +1,4 @@
-Any public fields on the returned objects will be exposed as part of the schema unless they are explicitly marked to be ignored with `@GraphQLIgnore` annotation. Documentation and deprecation information is also supported. For more details about different annotations see sections below.
-
-```kotlin
-data class Widget(
-    val value: Int?
-)
-```
-
-The above Kotlin code would produce the following GraphQL object type:
-
-```graphql
-type Widget {
-  value: Int
-```
+Any **public** fields on the returned objects will be exposed as part of the schema unless they are explicitly marked to be ignored with `@GraphQLIgnore` annotation. Documentation and deprecation information is also supported. For more details about different annotations see sections below.
 
 ### Documenting Fields
 
@@ -55,7 +42,7 @@ type TopLevelQuery {
 ### Excluding Fields from Schema
 
 There are two ways to ensure the GraphQL schema generation omits fields when using Kotlin reflection:
-* The first is by marking the field as `private` scope.
+* The first is by marking the field as non-`public` scope (`private`, `protected`, `internal`)
 * The second method is by annotating the field with `@GraphQLIgnore`.
 
 ```kotlin
