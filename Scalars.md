@@ -15,7 +15,34 @@
 
 ## ID
 
-GraphQL supports a the scalar type ID, a unique identifier that is not intended to be human readable. ID's are serialized in the same way as a String but internally can be represented as `String`, `Int`, `Long` or `UUID`. To mark given field as an ID field you have to annotate it with `@GraphQLID` annotation. See [@GraphQLID wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/@GraphQLID) for more details.
+GraphQL supports a the scalar type ID, a unique identifier that is not intended to be human readable. ID's are serialized in the same way as a String but internally can be represented as `String`, `Int`, `Long` or `UUID`. To mark given field as an ID field you have to annotate it with `@GraphQLID` annotation.
+
+```kotlin
+data class Person(
+  @GraphQLID
+  val id: String,
+  val name: String
+)
+
+fun createPerson(id: String) = Person(id, "Jane Doe")
+```
+
+This would produce the following schema:
+
+```graphql
+schema {
+  query: TopLevelQuery
+}
+
+type TopLevelQuery {
+  createPerson(id: ID!): Person!
+}
+
+type Person {
+  id: ID!
+  name: String!
+}
+```
 
 ## Custom Scalars
 
