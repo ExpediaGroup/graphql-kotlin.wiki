@@ -23,3 +23,17 @@ type TopLevelQuery {
   doSomethingWithIntArray(ints: [Int!]!): String!
 }
 ```
+
+### Primitive Arrays
+
+`graphql-kotlin` supports the following primitive array types without autoboxing overhead. Similarly to the  `kotlin.Array` of objects the underlying type is automatically mapped to GraphQL `List` type.
+
+| Kotlin Type           |
+|-----------------------|
+| `kotlin.IntArray`     |
+| `kotlin.LongArray`    |
+| `kotlin.ShortArray`   |
+| `kotlin.FloatArray`   |
+| `kotlin.DoubleArray`  |
+| `kotlin.CharArray`    |
+| `kotlin.BooleanArray` |
