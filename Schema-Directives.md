@@ -79,7 +79,7 @@ While providing directives on different schema elements you will be able to modi
  
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
 
-## Directive chaining
+## Directive Chaining
 
 Directives are applied in the order annotations are declared on the given object. Given
 
