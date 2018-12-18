@@ -2,7 +2,7 @@ Custom directives can be added to the schema using custom annotations:
 
 ```kotlin
 @GraphQLDirective(
-        name = "Awesome",
+        name = "awesome",
         description = "This element is great",
         locations = [FIELD, FIELD_DEFINITION]
 )
@@ -20,7 +20,6 @@ The directive will then added to the schema as:
 # This element is great
 directive @awesome(value: String) on FIELD | FIELD_DEFINITION
 
-# Directives: awesome 
 type MyQuery {
    somethingGreat: String @awesome("cool stuff")
 }
@@ -34,7 +33,7 @@ Directives can be added to various places in the schema, to see the full list se
 
 Directives allow you to customize the behavior of your schema based on some predefined conditions. Common use cases involve limiting functionality based on the user authentication and authorization. You can modify the default behavior of your GraphQLTypes by applying corresponding `SchemaDirectiveWiring` in your custom implementation of `SchemaGeneratorHooks#onRewireGraphQLType`. 
 
-Example of directive that converts field to lowercase
+Example of a directive that converts field to lowercase
 
 ```kotlin
 @GraphQLDirective(name = "lowercase", description = "Modifies the string field to lowercase")
@@ -74,8 +73,22 @@ val schema = toSchema(queries = queries, config = schemaGeneratorConfig)
  
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
 
+### Applying multiple directives
+
+Directives are applied in the order annotations are declared on the given object. Given
+
+```kotlin
+  @Directive1
+  @Directive2
+  fun doSomething(): String {
+    // does something
+  }
+```
+
+`Directive1` will be applied first followed by the `Directive2`. 
+
+Explicit ordering of directive is currently not supported. See [#95](https://github.com/ExpediaDotCom/graphql-kotlin/issues/95) for details.
+
 ## Naming Convention
 
-As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute. If this value is not specified, like an empty string, the directive name will be the name of the annotated annotation (eg: `AwesomeDirective`). 
-
-For more readibility, the name used by the schema will be decapitalized so `Awesome` becomes `awesome` and `AwesomeDirective` would be `awesomeDirective`.
+As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute. If this value is not specified, like an empty string, the directive name will be the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective`).
