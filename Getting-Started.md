@@ -25,15 +25,13 @@ You can see the lastest version in [Maven Central](https://search.maven.org/arti
 `graphql-kotlin` provides a single function, `toSchema`, to generate a schema from Kotlin objects.
 
 ```kotlin
-import graphql.schema.GraphQLSchema
-import com.expedia.graphql.toSchema
-import com.expedia.graphql.TopLevelObjectDef
-
 class Query {
   fun getNumber() = 1
 }
 
-val schema: GraphQLSchema = toSchema(listOf(TopLevelObjectDef(Query())))
+val queries = listOf(TopLevelObjectDef(Query()))
+val config = SchemaGeneratorConfig(listOf("com.expedia"))
+val schema: GraphQLSchema = toSchema(queries, config)
 ```
 
 generates a `GraphQLSchema` with IDL that looks like this:
@@ -81,6 +79,7 @@ class Query {
   fun getNumber() = 1
 }
 
+val query = getObjectFromBean()
 val def = TopLevelObjectDef(query, Query::class)
 
 toSchema(listOf(def))
