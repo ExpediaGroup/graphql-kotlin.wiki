@@ -18,6 +18,13 @@ class WidgetMutation {
     // some logic goes here
   }
 }
+
+val widgetQuery = WidgetQuery()
+val widgetMutation = WidgetMutation()
+val schema = toSchema(
+  queries = listOf(TopLevelObjectDef(widgetQuery)),
+  mutations = listOf(TopLevelObjectDef(widgetMutation))
+)
 ```
 
 will generate:
