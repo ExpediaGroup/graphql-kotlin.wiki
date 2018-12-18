@@ -80,7 +80,7 @@ class Query {
 }
 
 val query = getObjectFromBean()
-val def = TopLevelObjectDef(query, Query::class)
+val customDef = TopLevelObjectDef(query, Query::class)
 
-toSchema(listOf(def))
+toSchema(listOf(customDef))
 ``` 
