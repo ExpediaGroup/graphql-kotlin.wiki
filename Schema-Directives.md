@@ -25,7 +25,7 @@ type MyQuery {
 }
 ```
 
-Directives can be added to various places in the schema, to see the full list see the [graphql.introspection.Introspection.DirectiveLocation enum](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/introspection/Introspection.java#L296) from `graphql-java`.
+Directives can be added to various places in the schema, to see the full list see the [graphql.language.DirectiveLocation](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/language/DirectiveLocation.java#L16) enum from `graphql-java`.
 
 **Note that GraphQL directives are currently not available through introspection**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details.
 
