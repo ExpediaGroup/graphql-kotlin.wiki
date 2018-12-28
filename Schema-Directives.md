@@ -57,7 +57,7 @@ class LowercaseDirectiveWiring : SchemaDirectiveWiring {
 }
 ```
 
-While you can manually apply all the runtime wiring to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [SchemaDirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/generator/directive/DirectiveWiringHelper.kt) together with custom [WiringFactory](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/idl/WiringFactory.java) to simplify integrations. You can also utilize `SchemaDirectiveWiringHelper` with manual `SchemaDirectiveWiring` overrides that will take precedence over the wiring factory. 
+While you can manually apply all the runtime wiring to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [DirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/DirectiveWiringHelper.kt) together with custom [WiringFactory](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/idl/WiringFactory.java) to simplify integrations. You can also utilize `SchemaDirectiveWiringHelper` with manual `SchemaDirectiveWiring` overrides that will take precedence over the wiring factory. 
 
 ```kotlin
 class CustomSchemaGeneratorHooks(directiveWiringHelper: DirectiveWiringHelper) : SchemaGeneratorHooks {
