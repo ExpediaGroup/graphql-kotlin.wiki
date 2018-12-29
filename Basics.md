@@ -22,8 +22,8 @@ class WidgetMutation {
 val widgetQuery = WidgetQuery()
 val widgetMutation = WidgetMutation()
 val schema = toSchema(
-  queries = listOf(TopLevelObjectDef(widgetQuery)),
-  mutations = listOf(TopLevelObjectDef(widgetMutation))
+  queries = listOf(TopLevelObject(widgetQuery)),
+  mutations = listOf(TopLevelObject(widgetMutation))
 )
 ```
 
