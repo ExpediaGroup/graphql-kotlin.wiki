@@ -29,7 +29,7 @@ class Query {
   fun getNumber() = 1
 }
 
-val queries = listOf(TopLevelObjectDef(Query()))
+val queries = listOf(TopLevelObject(Query()))
 val config = SchemaGeneratorConfig(listOf("com.expedia"))
 val schema: GraphQLSchema = toSchema(queries, config)
 ```
@@ -50,27 +50,27 @@ The `GraphQLSchema` generated can be used to expose a GraphQL API endpoint.
 
 ### `toSchema`
 
-This function accepts three arguments: `queries`, `mutations`, and `config`. The `queries` and `mutations` are a list of `TopLevelObjectDef`. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
+This function accepts three arguments: `queries`, `mutations`, and `config`. The `queries` and `mutations` are a list of `TopLevelObject`. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
 
 You can see the function definition [in the source](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/toSchema.kt)
 
-### Class `TopLevelObjectDef`
+### Class `TopLevelObject`
 
-`toSchema` uses Kotlin reflection to build a GraphQL schema from given classes using `graphql-java`'s schema builder. We don't just pass a `KClass` though, we have to actually pass an object, because the functions on the object are transformed into the query or mutation's data fetchers. In most cases, a `TopLevelObjectDef` can be constructed with just an object:
+`toSchema` uses Kotlin reflection to build a GraphQL schema from given classes using `graphql-java`'s schema builder. We don't just pass a `KClass` though, we have to actually pass an object, because the functions on the object are transformed into the query or mutation's data fetchers. In most cases, a `TopLevelObject` can be constructed with just an object:
 
 ```kotlin
 class Query {
   fun getNumber() = 1
 }
 
-val def = TopLevelObjectDef(query)
+val def = TopLevelObject(Query())
 
 toSchema(listOf(def))
 ```
 
 In the above case, `toSchema` will use `query::class` as the reflection target, and `query` as the data fetcher target.
 
-In a lot of cases, such as with Spring AOP, the object (or bean) being used to generate a schema is a dynamic proxy. In this case, `query::class` is not `Query`, but rather a generated class that will confuse the schema generator. To specify the `KClass` to use for reflection on a proxy, pass the class to `TopLevelObjectDef`:
+In a lot of cases, such as with Spring AOP, the object (or bean) being used to generate a schema is a dynamic proxy. In this case, `query::class` is not `Query`, but rather a generated class that will confuse the schema generator. To specify the `KClass` to use for reflection on a proxy, pass the class to `TopLevelObject`:
 
 ```kotlin
 @Component
@@ -80,7 +80,7 @@ class Query {
 }
 
 val query = getObjectFromBean()
-val customDef = TopLevelObjectDef(query, Query::class)
+val customDef = TopLevelObject(query, Query::class)
 
 toSchema(listOf(customDef))
 ``` 
