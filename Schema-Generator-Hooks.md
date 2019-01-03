@@ -1,1 +1,1 @@
-See the comments and descriptions in the source file: [SchemaGeneratorHooks.kt](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/hooks/SchemaGeneratorHooks.kt)
+See the comments and descriptions in the source file: [SchemaGeneratorHooks.kt](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/hooks/SchemaGeneratorHooks.kt)
