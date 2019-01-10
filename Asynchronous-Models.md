@@ -18,10 +18,10 @@ will produce the following schema
 ```graphql
 
 schema {
-  query: Query
+  query: TopLevelQuery
 }
 
-type Query {
+type TopLevelQuery {
   getUser(id: String!): User
 }
 
