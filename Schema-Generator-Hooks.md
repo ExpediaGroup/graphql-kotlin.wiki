@@ -9,7 +9,7 @@ As an example here is how you would write a custom hook and provide it through t
 ```kotlin
 class MyCustomHooks : SchemaGeneratorHooks {
 
-  // Only generate functions that start with "dog*"
+  // Only generate functions that start with "dog"
   override fun isValidFunction(function: KFunction<*>) = function.name.startsWith("dog")
 
 }
