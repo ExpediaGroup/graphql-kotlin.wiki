@@ -20,6 +20,7 @@
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#excluding-fields-from-schema)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields)
 * [Schema Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Directives)
+* [Async Models]
 * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
 * Contributors
