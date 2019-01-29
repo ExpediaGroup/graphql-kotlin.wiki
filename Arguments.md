@@ -11,7 +11,7 @@ class SimpleQuery{
 The above Kotlin code will generate following GraphQL schema:
 
 ```graphql
-type TopLevelQuery {
+type Query {
   """performs some operation"""
   doSomething(
     """super important value"""
@@ -51,7 +51,7 @@ data class Widget(
 Will generate 
 
 ```graphql
-type TopLevelMutation {
+type Mutation {
   """modifies passed in widget so it doesn't have null value"""
   processWidget(
     """widget to be modified"""
