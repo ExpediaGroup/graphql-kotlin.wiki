@@ -1,1 +1,1 @@
-Subscriptions are currently not supported.
+Subscriptions are currently not supported https://github.com/ExpediaDotCom/graphql-kotlin/issues/155
