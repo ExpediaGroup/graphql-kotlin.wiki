@@ -18,10 +18,10 @@ The above query would produce the following GraphQL schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   contextualQuery(
     value: Int!
   ): ContextualResponse!
