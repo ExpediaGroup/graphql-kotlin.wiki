@@ -31,10 +31,10 @@ will generate
 ```graphql
 
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   dogSound: String!
 }
 ```
