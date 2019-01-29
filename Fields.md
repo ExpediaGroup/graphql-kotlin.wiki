@@ -22,7 +22,15 @@ The above query would produce the following GraphQL schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
+}
+
+type Query {
+  """creates new widget for given ID"""
+  widgetById(
+    """The special ingredient"""
+    id: Int!
+  ): Widget
 }
 
 """A useful widget"""
@@ -30,13 +38,6 @@ type Widget {
   """The widget's value that can be null"""
   value: Int
 }
-
-type TopLevelQuery {
-  """creates new widget for given ID"""
-  widgetById(
-    """The special ingredient"""
-    id: Int!
-  ): Widget
 ```
 
 ### Excluding Fields from Schema
@@ -60,10 +61,10 @@ The above query would produce the following GraphQL schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   doSomething(value: Int!): Boolean!
 }
 ```
@@ -89,10 +90,10 @@ The above query would produce the following GraphQL schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
 
   """old query that should not be used always returns false"""
   simpleDeprecatedQuery: Boolean! @deprecated(reason: "this query is deprecated, replace with shinyNewQuery")
