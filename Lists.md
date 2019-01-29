@@ -15,10 +15,10 @@ The above Kotlin class would produce the following GraphQL schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   generateList: [Int!]!
   doSomethingWithIntArray(ints: [Int!]!): String!
 }
