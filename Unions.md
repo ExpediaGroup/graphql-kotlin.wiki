@@ -29,7 +29,7 @@ type RightHand {
   property: Int!
 }
 
-type TopLevelQuery {
+type Query {
   """
   this query can return either a RightHand or a LeftHand as part of the union of both type
   """
