@@ -38,10 +38,10 @@ generates a `GraphQLSchema` with IDL that looks like this:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   getNumber: Int!
 }
 ```
