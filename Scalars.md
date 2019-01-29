@@ -31,10 +31,10 @@ This would produce the following schema:
 
 ```graphql
 schema {
-  query: TopLevelQuery
+  query: Query
 }
 
-type TopLevelQuery {
+type Query {
   createPerson(id: ID!): Person!
 }
 
