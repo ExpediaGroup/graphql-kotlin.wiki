@@ -1,6 +1,6 @@
 `graphql-kotlin` exposes a function, `toSchema`. You can see the current implementation in [toSchema.kt](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/toSchema.kt).
 
-`toSchema` requires a list of objects for both queries and mutations to be included in the GraphQL schema.
+`toSchema` requires a list of objects for queries and mutations to be included in the GraphQL schema.
 
 A query type is simply a Kotlin class that specifies **fields**, which can be functions or properties:
 
@@ -22,6 +22,7 @@ class WidgetMutation {
 val widgetQuery = WidgetQuery()
 val widgetMutation = WidgetMutation()
 val schema = toSchema(
+  config = yourCustomConfig()
   queries = listOf(TopLevelObject(widgetQuery)),
   mutations = listOf(TopLevelObject(widgetMutation))
 )
