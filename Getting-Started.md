@@ -29,9 +29,9 @@ class Query {
   fun getNumber() = 1
 }
 
-val queries = listOf(TopLevelObject(Query()))
 val config = SchemaGeneratorConfig(listOf("com.expedia"))
-val schema: GraphQLSchema = toSchema(queries, config)
+val queries = listOf(TopLevelObject(Query()))
+val schema: GraphQLSchema = toSchema(config, queries)
 ```
 
 generates a `GraphQLSchema` with IDL that looks like this:
@@ -65,7 +65,7 @@ class Query {
 
 val def = TopLevelObject(Query())
 
-toSchema(listOf(def))
+toSchema(config, listOf(def))
 ```
 
 In the above case, `toSchema` will use `query::class` as the reflection target, and `query` as the data fetcher target.
@@ -82,5 +82,5 @@ class Query {
 val query = getObjectFromBean()
 val customDef = TopLevelObject(query, Query::class)
 
-toSchema(listOf(customDef))
+toSchema(config, listOf(customDef))
 ``` 
