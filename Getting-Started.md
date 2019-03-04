@@ -1,6 +1,6 @@
 ## Installation
 
-Using a JVM dependency manager, simply link `graphql-kotlin` to your project.
+Using a JVM dependency manager, simply link `graphql-kotlin` to your project. You can see the latest version and other examples in [Maven Central](https://search.maven.org/artifact/com.expedia.www/graphql-kotlin)
 
 With Maven:
 
@@ -17,8 +17,6 @@ With Gradle:
 ```groovy
 compile(group: 'com.expedia', name: 'graphql-kotlin', version: "$latestVersion")
 ```
-
-You can see the lastest version in [Maven Central](https://search.maven.org/artifact/com.expedia.www/graphql-kotlin)
 
 ## Generating a schema
 
