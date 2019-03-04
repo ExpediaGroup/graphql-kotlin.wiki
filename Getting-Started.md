@@ -1,6 +1,6 @@
 ## Installation
 
-Using a JVM dependency manager, simply link `graphql-kotlin` to your project. You can see the latest version and other examples in [Maven Central](https://search.maven.org/artifact/com.expedia.www/graphql-kotlin)
+Using a JVM dependency manager, simply link `graphql-kotlin` to your project. You can see the latest version and other examples in [Maven Central](https://search.maven.org/artifact/com.expedia/graphql-kotlin)
 
 With Maven:
 
