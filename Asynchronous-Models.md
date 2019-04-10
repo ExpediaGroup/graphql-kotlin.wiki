@@ -30,3 +30,37 @@ type User {
   name: String!
 }
 ```
+
+If you want to use RxJava, Spring Webflux, or any other custom async wrapper, you can use the hooks like in our [unit tests](https://github.com/ExpediaDotCom/graphql-kotlin/blob/2b88d2d1793f3d0cdfcd8280483debe26d277ae2/src/test/kotlin/com/expedia/graphql/generator/SchemaGeneratorAsyncTests.kt#L19) or like the following example
+
+
+```kotlin
+class RxJava2Query {
+    fun asynchronouslyDo(): Observable<Int> = Observable.just(1)
+
+    fun asynchronouslyDoSingle(): Single<Int> = Single.just(1)
+
+    fun maybe(): Maybe<Int> = Maybe.empty()
+}
+
+private class MonadHooks : SchemaGeneratorHooks {
+    override fun willResolveMonad(type: KType): KType = when (type.classifier) {
+        Observable::class, Single::class, Maybe::class -> type.arguments.firstOrNull()?.type
+        else -> type
+    } ?: type
+}
+
+val configWithRxJavaMonads = getConfig(hooks = MonadHooks())
+
+toSchema(queries = listOf(TopLevelObject(RxJava2Query())), config = configWithRxJavaMonads)
+```
+
+This will produce
+
+```graphql
+type Query {
+  asynchronouslyDo(): Int
+  asynchronouslyDoSingle(): Int
+  maybe: Int
+}
+```
