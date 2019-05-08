@@ -24,3 +24,10 @@ toSchema(
 
 Through the hooks a new method was added `didGenerateSubscriptionType` which is called after a new subscription type is generated but before it is added to the schema. The other hook are still called so you can add logic for the types and validation of subscriptions the same as queries and mutations.
 
+
+### Server Implementation
+
+The server that runs your GraphQL schema will have to support some method for subscriptions, like WebSockets. As an example you can see a Spring WebFlux WebSocket implementation here: https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example/src/main/kotlin/com/expedia/graphql/sample/subscribtions
+
+Also make sure that your implementation supports the `graphql-ws` sub-protocol which requires you handle some specific websocket events.
+
