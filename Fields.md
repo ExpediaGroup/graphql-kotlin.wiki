@@ -40,6 +40,21 @@ type Widget {
 }
 ```
 
+You can also override the name used by the generator with `@GraphQLName`. The following schema would be renamed after generation
+
+```kotlin
+@GraphQLDescription("A useful widget")
+@GraphQLName("MyCustomName")
+data class Widget(val value: Int?)
+```
+
+```graphql
+"""A useful widget"""
+type MyCustomName {
+  value: Int
+}
+```
+
 ### Excluding Fields from Schema
 
 There are two ways to ensure the GraphQL schema generation omits fields when using Kotlin reflection:
