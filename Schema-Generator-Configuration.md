@@ -1,4 +1,4 @@
-The `toSchema` method requires a [`SchemaGeneratorConfig`](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/schema/SchemaGeneratorConfig.kt) object. It has some default settings but you can override them and add custom behaviours for generating your schema.
+The `toSchema` method requires a [`SchemaGeneratorConfig`](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/SchemaGeneratorConfig.kt) object. It has some default settings but you can override them and add custom behaviours for generating your schema.
 
 
 * `supportedPackages` [Required] - Scope the Kotlin classes that are valid for reflection
