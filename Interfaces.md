@@ -13,19 +13,19 @@ enum class AnimalType {
     DOG
 }
 
-class Dog: Animal {
-    override val type: AnimalType
-        get() = AnimalType.DOG
+class Dog : Animal {
+    override val type = AnimalType.DOG
 
     override fun sound() = "bark"
+
     fun doSomethingUseful(): String = "something useful"
 }
 
-class Cat: Animal {
-    override val type: AnimalType
-        get() = AnimalType.CAT
+class Cat : Animal {
+    override val type = AnimalType.CAT
 
     override fun sound() = "meow"
+
     fun ignoreEveryone(): String = "ignore everyone"
 }
 
@@ -65,9 +65,7 @@ type Dog implements Animal {
 }
 
 type TopLevelQuery {
-  animal(
-    type: AnimalType!
-  ): Animal
+  animal(type: AnimalType!): Animal
 }
 
 ```
