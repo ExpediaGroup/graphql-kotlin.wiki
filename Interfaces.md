@@ -18,7 +18,7 @@ class Dog : Animal {
 
     override fun sound() = "bark"
 
-    fun doSomethingUseful(): String = "something useful"
+    fun barkAtEveryone(): String = "bark at everyone"
 }
 
 class Cat : Animal {
@@ -60,7 +60,7 @@ type Cat implements Animal {
 
 type Dog implements Animal {
   type: AnimalType!
-  doSomethingUseful: String!
+  barkAtEveryone: String!
   sound: String!
 }
 
