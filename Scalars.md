@@ -55,14 +55,14 @@ Example usage
 class CustomSchemaGeneratorHooks : SchemaGeneratorHooks {
 
   override fun willGenerateGraphQLType(type: KType): GraphQLType? = when (type.classifier as? KClass<*>) {
-    UUID::class -> graphqlUUIDType
+    URL::class -> graphqlURLType
     else -> null
   }
 }
 
-val graphqlUUIDType = GraphQLScalarType("UUID",
-    "A type representing a formatted java.util.UUID",
-    object: Coercing<UUID, String> { ... }
+val graphqlURLType = GraphQLScalarType("URL",
+    "A type representing a formatted java.net.URL",
+    object: Coercing<URL, String> { ... }
 )
 ```
 
