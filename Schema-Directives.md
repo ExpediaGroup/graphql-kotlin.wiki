@@ -91,6 +91,4 @@ Directives are applied in the order annotations are declared on the given object
   }
 ```
 
-`Directive1` will be applied first followed by the `Directive2`. 
-
-Explicit ordering of directives is currently not supported. See [#95](https://github.com/ExpediaDotCom/graphql-kotlin/issues/95) for details.
+`Directive1` will be applied first followed by the `Directive2`.
