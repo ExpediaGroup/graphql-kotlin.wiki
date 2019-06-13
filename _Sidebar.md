@@ -10,6 +10,7 @@
   * [Enums](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Enums)
   * [Interfaces](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Interfaces)
   * [Unions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Unions)
+  * [Nested Queries](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nested-Queries)
 * [Generator Configuration](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
   * [Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
 * [Annotations](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Annotations)
