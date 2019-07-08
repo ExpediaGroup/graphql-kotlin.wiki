@@ -118,4 +118,4 @@ type Query {
 }
 ```
 
-While you can deprecate any fields/methods in your code, GraphQL only supports deprecation directive on the queries, mutations and output types.
+While you can deprecate any fields/functions/classes in your Kotlin code, GraphQL only supports deprecation directive on the fields (which correspond to Kotlin fields and functions) and enum values. 
