@@ -1,10 +1,40 @@
+GraphQL directives can be used to transform the schema types, fields and arguments as well as modify the runtime behavior of the query (e.g. implement access control, etc). While [GraphQL spec](https://graphql.github.io/graphql-spec/draft/#sec-Type-System.Directives) specifies two types of directives - `executable` (aka query) and `type system` (aka schema) directives, only the latter one is supported by `graphql-kotlin`.
+
+## Default Directives
+
+`@deprecated` - schema directive used to represent deprecated portion of the schema. See [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields) annotation documentation for more details
+
+```graphql
+type Query {
+  deprecatedQuery: Boolean! @deprecated(reason: "No longer supported")
+}
+```
+
+`@skip` - query directive that allows for conditional exclusion of fields or fragments
+
+```graphql
+query myQuery($shouldSkip: Boolean) {
+  myField @skip(if: $shouldSkip)
+}
+```
+
+`@include` - query directive that allows for conditional inclusion of fields or fragments
+
+```graphql
+query myQuery($shouldInclude: Boolean) {
+  myField @include(if: $shouldInclude)
+}
+```
+
+## Custom Directives
+
 Custom directives can be added to the schema using custom annotations:
 
 ```kotlin
 @GraphQLDirective(
         name = "awesome",
         description = "This element is great",
-        locations = [FIELD, FIELD_DEFINITION]
+        locations = [FIELD_DEFINITION]
 )
 annotation class AwesomeDirective(val value: String)
 
@@ -18,22 +48,22 @@ The directive will then added to the schema as:
 
 ```graphql
 # This element is great
-directive @awesome(value: String) on FIELD | FIELD_DEFINITION
+directive @awesome(value: String) on FIELD_DEFINITION
 
 type MyQuery {
    somethingGreat: String @awesome("cool stuff")
 }
 ```
 
-Directives can be added to various places in the schema, to see the full list see the [graphql.language.DirectiveLocation](https://github.com/graphql-java/graphql-java/blob/v11.0/src/main/java/graphql/language/DirectiveLocation.java#L13) enum from `graphql-java`.
+Directives can be added to various places in the schema. See the [graphql.introspection.Introspection.DirectiveLocation](https://github.com/graphql-java/graphql-java/blob/v13.0/src/main/java/graphql/introspection/Introspection.java#L332) enum from `graphql-java` for a full list of valid locations.
 
-**Note that GraphQL directives are currently not available through introspection**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details.
+**Note that GraphQL directives are currently not available through introspection and you have to use SDL directly instead**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details. You can easily generate the schema SDL by using convenient extension `print` function on `GraphQLSchema`
 
-## Naming Convention
+### Naming Convention
 
 As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute which should follow Lower Camel Case format. If this value is not specified, the directive name will default to the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective` in the example above).
 
-## Customizing Behavior
+### Customizing Behavior
 
 Directives allow you to customize the behavior of your schema based on some predefined conditions. Common use cases involve limiting functionality based on the user authentication and authorization. You can modify the default behavior of your GraphQLTypes by applying corresponding `SchemaDirectiveWiring` in your custom implementation of `SchemaGeneratorHooks#onRewireGraphQLType`. 
 
