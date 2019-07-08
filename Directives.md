@@ -57,7 +57,12 @@ type MyQuery {
 
 Directives can be added to various places in the schema. See the [graphql.introspection.Introspection.DirectiveLocation](https://github.com/graphql-java/graphql-java/blob/v13.0/src/main/java/graphql/introspection/Introspection.java#L332) enum from `graphql-java` for a full list of valid locations.
 
-**Note that GraphQL directives are currently not available through introspection and you have to use SDL directly instead**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details. You can easily generate the schema SDL by using convenient extension `print` function on `GraphQLSchema`
+**Note that GraphQL directives are currently not available through introspection and you have to use SDL directly instead**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details. You can easily generate the schema SDL by using convenient extension `print` function on `GraphQLSchema`, e.g.
+
+```kotlin
+val mySchema: GraphQLSchema = toSchema(config, queries)
+println(mySchema.print())
+```
 
 ### Naming Convention
 
