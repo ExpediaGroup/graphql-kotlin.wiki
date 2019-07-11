@@ -1,4 +1,4 @@
-GraphQL directives can be used to transform the schema types, fields and arguments as well as modify the runtime behavior of the query (e.g. implement access control, etc). While [GraphQL spec](https://graphql.github.io/graphql-spec/draft/#sec-Type-System.Directives) specifies two types of directives - `executable` (aka query) and `type system` (aka schema) directives, only the latter one is supported by `graphql-kotlin`.
+GraphQL directives can be used to transform the schema types, fields and arguments as well as modify the runtime behavior of the query (e.g. implement access control, etc). Common use cases involve limiting functionality based on the user authentication and authorization. While [GraphQL spec](https://graphql.github.io/graphql-spec/draft/#sec-Type-System.Directives) specifies two types of directives - `executable` (aka query) and `type system` (aka schema) directives, only the latter one is supported by `graphql-kotlin`.
 
 ## Default Directives
 
@@ -57,20 +57,15 @@ type MyQuery {
 
 Directives can be added to various places in the schema. See the [graphql.introspection.Introspection.DirectiveLocation](https://github.com/graphql-java/graphql-java/blob/v13.0/src/main/java/graphql/introspection/Introspection.java#L332) enum from `graphql-java` for a full list of valid locations.
 
-**Note that GraphQL directives are currently not available through introspection and you have to use SDL directly instead**. See: [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details. You can easily generate the schema SDL by using convenient extension `print` function on `GraphQLSchema`, e.g.
-
-```kotlin
-val mySchema: GraphQLSchema = toSchema(config, queries)
-println(mySchema.print())
-```
+**Note that GraphQL directives are currently not available through introspection and you have to use SDL directly instead**. See [GraphQL issue](https://github.com/facebook/graphql/issues/300) and corresponding [graphql-java issue](https://github.com/graphql-java/graphql-java/issues/1017) for more details. You can easily generate the schema SDL by using convenient `print` extension function on `GraphQLSchema`.
 
 ### Naming Convention
 
-As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute which should follow Lower Camel Case format. If this value is not specified, the directive name will default to the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective` in the example above).
+As described in the example above, the directive name in the schema will by default come from the `@GraphQLDirective.name` attribute which should follow `lowerCamelCase` format. If this value is not specified, the directive name will default to the normalized decapitalized name of the annotated annotation (eg: `awesomeDirective` in the example above).
 
 ### Customizing Behavior
 
-Directives allow you to customize the behavior of your schema based on some predefined conditions. Common use cases involve limiting functionality based on the user authentication and authorization. You can modify the default behavior of your GraphQLTypes by applying corresponding `SchemaDirectiveWiring` in your custom implementation of `SchemaGeneratorHooks#onRewireGraphQLType`. 
+Directives allow you to customize the behavior of your schema based on some predefined conditions. Simplest way to modify the default behavior of your GraphQLTypes is by providing your custom `KotlinSchemaDirectiveWiring` through `KotlinDirectiveWiringFactory` factory used by your `SchemaGeneratorHooks`.
 
 Example of a directive that converts field to lowercase
 
@@ -78,39 +73,40 @@ Example of a directive that converts field to lowercase
 @GraphQLDirective(name = "lowercase", description = "Modifies the string field to lowercase")
 annotation class LowercaseDirective
 
-class LowercaseDirectiveWiring : SchemaDirectiveWiring {
+class LowercaseSchemaDirectiveWiring : KotlinSchemaDirectiveWiring {
 
-    override fun onField(environment: SchemaDirectiveWiringEnvironment<GraphQLFieldDefinition>): GraphQLFieldDefinition {
+    override fun onField(environment: KotlinFieldDirectiveEnvironment): GraphQLFieldDefinition {
         val field = environment.element
-        val originalDataFetcher: DataFetcher<Any> = field.dataFetcher
+        val originalDataFetcher: DataFetcher<Any> = environment.getDataFetcher()
 
-        val lowerCaseFetcher = DataFetcher<String> { dataEnv ->
-            originalDataFetcher.get(dataEnv).toString().toLowerCase()
-        }
-        return field.transform { it.dataFetcher(lowerCaseFetcher) }
+        val lowerCaseFetcher = DataFetcherFactories.wrapDataFetcher(
+            originalDataFetcher,
+            BiFunction<DataFetchingEnvironment, Any, Any>{ _, value -> value.toString().toLowerCase() }
+        )
+        environment.setDataFetcher(lowerCaseFetcher)
+        return field
     }
 }
 ```
 
-While you can manually apply all the runtime wiring to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [DirectiveWiringHelper](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/DirectiveWiringHelper.kt) together with custom [WiringFactory](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/idl/WiringFactory.java) to simplify integrations. You can also utilize `SchemaDirectiveWiringHelper` with manual `SchemaDirectiveWiring` overrides that will take precedence over the wiring factory. 
+While you can manually apply all the runtime wirings to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [KotlinDirectiveWiringFactory](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/src/main/kotlin/com/expedia/graphql/directives/KotlinDirectiveWiringFactory.kt) to simplify the integrations. `KotlinDirectiveWiringFactory` accepts a manual mapping of directives to corresponding wirings mappings or could be extended to provide the wirings through `KotlinDirectiveWiringFactory#getSchemaDirectiveWiring`.
+
 
 ```kotlin
-class CustomSchemaGeneratorHooks(directiveWiringHelper: DirectiveWiringHelper) : SchemaGeneratorHooks {
- 
-    override fun onRewireGraphQLType(type: KType, generatedType: GraphQLType): GraphQLType {
-        return directiveWiringHelper.onWire(generatedType)
-    }
+val queries = ...
+val customWiringFactory = KotlinDirectiveWiringFactory(
+    manualWiring = mapOf<String, KotlinSchemaDirectiveWiring>("lowercase" to LowercaseSchemaDirectiveWiring()))
+val customHooks = object : SchemaGeneratorHooks {
+    override val wiringFactory: KotlinDirectiveWiringFactory
+        get() = customWiringFactory
 }
-
-val directiveWiringHelper = DirectiveWiringHelper(manualWiring = mapOf("lowercase" to LowercaseDirectiveWiring()))
-val schemaGeneratorConfig = SchemaGeneratorConfig(hooks = CustomSchemaGeneratorHooks(directiveWiringHelper))
-        
+val schemaGeneratorConfig = SchemaGeneratorConfig(hooks = customHooks)
 val schema = toSchema(queries = queries, config = schemaGeneratorConfig)
 ```
 
 While providing directives on different schema elements you will be able to modify the underlying GraphQL types. Keep in mind though that data fetchers are used to resolve the fields so only field directives (and by association their arguments directives) can modify runtime behavior based on the context and user input.
 
-**NOTE: `graphql-kotlin` prioritizes manual wiring overrides over the wirings provided by the `WiringFactory`. This is a different behavior than `graphql-java` which will first attempt to use `WiringFactory` and then fallback to manual overrides.**
+**NOTE: `graphql-kotlin` prioritizes manual wiring overrides over the wirings provided by the `KotlinDirectiveWiringFactory`. This is a different behavior than `graphql-java` which will first attempt to use `WiringFactory` and then fallback to manual overrides.**
  
 For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/example). 
 
