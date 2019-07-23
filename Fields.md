@@ -2,7 +2,7 @@ Any **public** fields on the returned objects will be exposed as part of the sch
 
 ### Documenting Fields
 
-Since Javadocs are not available at runtime for introspection, `graphql-kotlin` includes an annotation class `@GraphQLDescription` that can be used to add schema descriptions to *any* GraphQL schema element:
+Since Javadocs are not available at runtime for introspection, `graphql-kotlin-schema-generator` includes an annotation class `@GraphQLDescription` that can be used to add schema descriptions to *any* GraphQL schema element:
 
 ```kotlin
 @GraphQLDescription("A useful widget")
