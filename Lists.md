@@ -26,7 +26,7 @@ type Query {
 
 ### Primitive Arrays
 
-`graphql-kotlin` supports the following primitive array types without autoboxing overhead. Similarly to the  `kotlin.Array` of objects the underlying type is automatically mapped to GraphQL `List` type.
+`graphql-kotlin-schema-generator` supports the following primitive array types without autoboxing overhead. Similarly to the  `kotlin.Array` of objects the underlying type is automatically mapped to GraphQL `List` type.
 
 | Kotlin Type           |
 |-----------------------|
