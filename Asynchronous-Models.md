@@ -1,4 +1,4 @@
-You may have top level functions that return an asynchronous object, like `CompletableFuture`. `graphql-kotlin` has built-in a hook which by default will unwrap a `CompletableFuture` and use the inner class as the return type in the schema. If you use a different monad type, like `Observable` from [RxJava](https://github.com/ReactiveX/RxJava), you just have to provide the logic in `SchemaGeneratorHooks.willResolveMonad` to unwrap it and return the inner class.
+You may have top level functions that return an asynchronous object, like `CompletableFuture`. `graphql-kotlin-schema-generator` has built-in a hook which by default will unwrap a `CompletableFuture` and use the inner class as the return type in the schema. If you use a different monad type, like `Observable` from [RxJava](https://github.com/ReactiveX/RxJava), you just have to provide the logic in `SchemaGeneratorHooks.willResolveMonad` to unwrap it and return the inner class.
 
 
 For example, this Kotlin code
@@ -31,7 +31,7 @@ type User {
 }
 ```
 
-If you want to use RxJava, Spring Webflux, or any other custom async wrapper, you can use the hooks like in our [unit tests](https://github.com/ExpediaDotCom/graphql-kotlin/blob/2b88d2d1793f3d0cdfcd8280483debe26d277ae2/src/test/kotlin/com/expedia/graphql/generator/SchemaGeneratorAsyncTests.kt#L19) or like the following example
+If you want to use RxJava, Spring Webflux, or any other custom async wrapper, you can use the hooks like in our [unit tests](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/test/kotlin/com/expedia/graphql/generator/SchemaGeneratorAsyncTests.kt#L19) or like the following example
 
 
 ```kotlin
