@@ -88,7 +88,7 @@ Note that the public method `notPartOfSchema` is not included in the schema.
 
 ### Deprecating Fields
 
-GraphQL schemas can have fields marked as deprecated. Instead of creating a custom annotation, `graphql-kotlin` just looks for the `kotlin.Deprecated` annotation and will use that annotation message for the deprecated reason.
+GraphQL schemas can have fields marked as deprecated. Instead of creating a custom annotation, `graphql-kotlin-schema-generator` just looks for the `kotlin.Deprecated` annotation and will use that annotation message for the deprecated reason.
 
 ```kotlin
 class SimpleQuery {
