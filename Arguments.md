@@ -24,7 +24,7 @@ This behavior is true for all arguments except for the GraphQL context objects. 
 
 ### Input Types
 
-Query and mutation function arguments are automatically converted to corresponding GraphQL input fields. GraphQL makes a distinction between input and output types and requires unique names for all the types. Since we can use the same objects for input and output in our Kotlin functions, `graphql-kotlin` will automatically append `Input` suffix to the query input objects.
+Query and mutation function arguments are automatically converted to corresponding GraphQL input fields. GraphQL makes a distinction between input and output types and requires unique names for all the types. Since we can use the same objects for input and output in our Kotlin functions, `graphql-kotlin-schema-generator` will automatically append `Input` suffix to the query input objects.
 
 ```kotlin
 class WidgetMutation {
