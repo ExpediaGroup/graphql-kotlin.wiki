@@ -37,3 +37,11 @@ type Query {
 | `kotlin.DoubleArray`  |
 | `kotlin.CharArray`    |
 | `kotlin.BooleanArray` |
+
+### Unsupported Types
+Since the GraphQL spec only supports `Lists` that do not have the same behaviour restrictions other Collections in Java/Kotlin, we only support explicitly `Lists` and primitive arrays. That means the other following types are not support even though they are "Collections"
+
+* `Set` https://github.com/ExpediaDotCom/graphql-kotlin/issues/201
+* `Map`
+* `LinkedList`
+* `Tree`
