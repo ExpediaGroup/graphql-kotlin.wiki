@@ -28,11 +28,11 @@
   * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Federated Schemas](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Federated-Schemas)
   * Directives
-    * @key
-    * @extends
-    * @external
-    * @provides
-    * @requires
+    * [@extends](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Extends-Directive)
+    * [@external](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/External-Directive)
+    * [@key](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Key-Directive)
+    * [@provides](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Provides-Directive)
+    * [@requires](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Requires-Directive)
   * [Type Resolution](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Federated-Type-Resolution)
 * [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
 * Contributors
