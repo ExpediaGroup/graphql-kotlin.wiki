@@ -15,7 +15,7 @@ Example
 class Product(val id: String, val name: String)
 ```
 
-should generate
+will generate
 
 ```graphql
 type Product @key(fields: "id") {
