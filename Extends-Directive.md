@@ -2,7 +2,7 @@
 directive @extends on OBJECT | INTERFACE
 ```
 
-Extends directive is used to represent type extensions in the schema. Native type extensions are currently unsupported by the `graphql-kotlin` libraries. Federated extended types should have corresponding `@key` directive defined that specifies primary key required to fetch the underlying object.
+`@extends` directive is used to represent type extensions in the schema. Native type extensions are currently unsupported by the `graphql-kotlin` libraries. Federated extended types should have corresponding `@key` directive defined that specifies primary key required to fetch the underlying object.
 
 Example
 
