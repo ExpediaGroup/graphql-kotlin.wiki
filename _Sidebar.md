@@ -12,7 +12,10 @@
   * [Unions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Unions)
   * [Directives](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Directives)
   * [Nested Queries](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nested-Queries)
-* [Data Fetching Environment](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Data-Fetching-Environment)
+* Execution
+  * [Data Fetching Environment](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Data-Fetching-Environment)
+  * [Async Models](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Asynchronous-Models)
+  * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Generator Configuration](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
   * [Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
 * [Annotations](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Annotations)
@@ -23,8 +26,6 @@
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#excluding-fields-from-schema)
   * [@GraphQLName](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#documenting-fields)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields)
-* [Async Models](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Asynchronous-Models)
-* [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 * [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
 * Contributors
   * [Releasing a new version](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Release)
