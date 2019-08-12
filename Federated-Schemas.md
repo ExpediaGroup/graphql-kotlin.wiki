@@ -4,11 +4,13 @@ In many cases, exposing single GraphQL API that exposes unified view of all the 
 
 [Apollo Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction/) is an architecture for composing multiple GraphQL services into a single graph. Each individual GraphQL server generates valid GraphQL schema and can be developed and run independently. 
 
-`graphql-kotlin-federation` extends the functionality of `graphql-kotlin-schema-generator` and allows you to easily generate federated GraphQL schemas directly from the code. Federated schemas rely on a number of directives to instrument the behavior of the underlying graph, see corresponding wiki pages to learn more about new directives. Once all the federated objects are annotated, you will also have to configure corresponding [FederatedTypeResolver]s that are used to instantiate federated objects and finally generate the schema using `toFederatedSchema` function ([link]).
+`graphql-kotlin-federation` extends the functionality of `graphql-kotlin-schema-generator` and allows you to easily generate federated GraphQL schemas directly from the code. Federated schemas rely on a number of directives to instrument the behavior of the underlying graph, see corresponding wiki pages to learn more about new directives. Once all the federated objects are annotated, you will also have to configure corresponding [FederatedTypeResolver]s that are used to instantiate federated objects and finally generate the schema using `toFederatedSchema` function ([link](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expedia/graphql/federation/toFederatedSchema.kt#L18)).
 
-**In order to generate valid federated schemas, you will need to annotate both the base service and the one extending it**. Federated Gateway (e.g. Apollo) will then combine the individual graphs to form single federated graph.
+**In order to generate valid federated schemas, you will need to annotate both your base schema and the one extending it**. Federated Gateway (e.g. Apollo) will then combine the individual graphs to form single federated graph.
 
-#### Base Service
+#### Base Schema
+
+Base schema defines GraphQL types that will be extended by schemas exposed by other GraphQL services. In the example below, we define base `Product` type with `id` and `description` fields. `id` is the primary key that uniquely identifies the `Product` type object and is specified in `@key` directive.
 
 ```kotlin
 @KeyDirective(fields = FieldSet("id"))
@@ -38,14 +40,14 @@ schema {
 union _Entity = Product
 
 type Product @key(fields : "id") {
-  description: String!
+  description: Int!
   id: String!
 }
 
 type Query {
   _entities(representations: [_Any!]!): [_Entity]!
   _service: _Service
-  product(id: String!): Product!
+  product(id: Int!): Product!
 }
 
 type _Service {
@@ -53,7 +55,9 @@ type _Service {
 }
 ```
 
-#### Extended Service
+#### Extended Schema
+
+Extended federated GraphQL schemas provide additional functionality to the types already exposed by other GraphQL services. In the example below, `Product` type is extended to add new `reviews` field to it. Primary key needed to instantiate the `Product` type (i.e. `id`) has to match the `@key` definition on the base type. Since primary keys are defined on the base type and are only referenced from the extended type, all of the fields that are part of the field set specified in `@key` directive have to be marked as `@external`.
 
 ```kotlin
 @KeyDirective(fields = FieldSet("id"))
