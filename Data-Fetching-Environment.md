@@ -13,7 +13,7 @@ This will produce the following schema
 
 ```graphql
 type Query {
-  printEnvironmentInfo: String!
+  printEnvironmentInfo(value: Int!): String!
 }
 ```
 
