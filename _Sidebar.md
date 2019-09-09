@@ -34,6 +34,6 @@
     * [@provides](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Provides-Directive)
     * [@requires](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Requires-Directive)
   * [Type Resolution](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Federated-Type-Resolution)
-* [Example](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Example)
+* [Examples](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Examples)
 * Contributors
   * [Releasing a new version](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Release)
