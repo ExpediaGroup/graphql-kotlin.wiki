@@ -6,7 +6,9 @@ In many cases, exposing single GraphQL API that exposes unified view of all the 
 
 `graphql-kotlin-federation` extends the functionality of `graphql-kotlin-schema-generator` and allows you to easily generate federated GraphQL schemas directly from the code. Federated schemas rely on a number of directives to instrument the behavior of the underlying graph, see corresponding wiki pages to learn more about new directives. Once all the federated objects are annotated, you will also have to configure corresponding [FederatedTypeResolver]s that are used to instantiate federated objects and finally generate the schema using `toFederatedSchema` function ([link](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expedia/graphql/federation/toFederatedSchema.kt#L18)).
 
-**In order to generate valid federated schemas, you will need to annotate both your base schema and the one extending it**. Federated Gateway (e.g. Apollo) will then combine the individual graphs to form single federated graph.
+**In order to generate valid federated schemas, you will need to annotate both your base schema and the one extending it**. Federated Gateway (e.g. Apollo) will then combine the individual graphs to form single federated graph. 
+
+> NOTE: If you are using custom `Query` type then all of you federated GraphQL services have to use the same type. It is not possible for federated services to have multiple definitions of `Query` type.
 
 #### Base Schema
 
@@ -44,7 +46,7 @@ type Product @key(fields : "id") {
   id: String!
 }
 
-type Query {
+type Query @extends {
   _entities(representations: [_Any!]!): [_Entity]!
   _service: _Service
   product(id: Int!): Product!
@@ -98,7 +100,7 @@ type Product @extends @key(fields : "id") {
   reviews: [Review!]!
 }
 
-type Query {
+type Query @extends {
   _entities(representations: [_Any!]!): [_Entity]!
   _service: _Service
 }
