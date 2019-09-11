@@ -1,6 +1,10 @@
-Code-only GraphQL schema generation for Kotlin.
+GraphQL Kotlin consists of number of libraries that aim to simplify GraphQL integration for Kotlin applications.
 
-Most GraphQL libraries for the JVM require developers to maintain two sources of truth for their GraphQL API, the schema and the corresponding code (data fetchers and types). Given the similarities between Kotlin and GraphQL, such as the ability to define nullable/non-nullable types, a schema should be able to be generated from Kotlin code without any separate schema specification. `graphql-kotlin` builds upon `graphql-java` to allow code-only GraphQL services to be built.
+## 📦 Modules
+
+* [graphql-kotlin-schema-generator](/graphql-kotlin-schema-generator) - Code only GraphQL schema generation for Kotlin
+* [graphql-kotlin-federation](/graphql-kotlin-federation) - Schema generator extension to build federated GraphQL schemas
+* [examples](/examples) - Example apps that use graphql-kotlin libraries to test and demonstrate usages
 
 If you encounter any problems using this library please open up a new [Issue](https://github.com/ExpediaDotCom/graphql-kotlin/issues)
 
