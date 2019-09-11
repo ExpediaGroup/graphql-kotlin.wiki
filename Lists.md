@@ -41,6 +41,8 @@ type Query {
 ### Unsupported Types
 Since the GraphQL spec only supports `Lists` that do not have the same behaviour restrictions other Collections in Java/Kotlin, we only support explicitly `Lists` and primitive arrays. That means the other following types are not support even though they are "Collections"
 
+* `List` for input
+  * Since we cannot have interfaces as arguments in GraphQL you must use a supported Kotlin Class for input types
 * `Set` https://github.com/ExpediaDotCom/graphql-kotlin/issues/201
 * `Map`
 * `LinkedList`
