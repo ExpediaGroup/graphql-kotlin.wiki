@@ -1,6 +1,6 @@
 * [Home](https://github.com/ExpediaDotCom/graphql-kotlin/wiki)
 * [Getting Started](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Getting-Started)
-* Writing schemas with Kotlin
+### Writing schemas with Kotlin
   * [Basics](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Basics)
   * [Scalars](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Scalars)
   * [Nullability](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Nullability)
@@ -22,7 +22,7 @@
   * [@GraphQLIgnore](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#excluding-fields-from-schema)
   * [@GraphQLName](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#documenting-fields)
   * [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields)
-* Execution
+### Execution
   * [Data Fetching Environment](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Data-Fetching-Environment)
   * [Async Models](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Asynchronous-Models)
   * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
@@ -34,6 +34,7 @@
     * [@provides](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Provides-Directive)
     * [@requires](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Requires-Directive)
   * [Type Resolution](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Federated-Type-Resolution)
-* [Examples](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Examples)
-* Contributors
+### Examples
+* [Demo of how to use the libraries](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Examples)
+### Contributors
   * [Releasing a new version](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Release)
