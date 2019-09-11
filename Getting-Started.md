@@ -1,12 +1,12 @@
 ## Installation
 
-Using a JVM dependency manager, simply link `graphql-kotlin-schema-generator` to your project. You can see the latest version and other examples in [Sonatype Central Repository](https://search.maven.org/artifact/com.expedia/graphql-kotlin)
+Using a JVM dependency manager, simply link `graphql-kotlin-schema-generator` to your project. You can see the latest version and other examples in [Sonatype Central Repository](https://search.maven.org/artifact/com.expediagroup/graphql-kotlin-schema-generator)
 
 With Maven:
 
 ```xml
 <dependency>
-  <groupId>com.expedia</groupId>
+  <groupId>com.expediagroup</groupId>
   <artifactId>graphql-kotlin-schema-generator</artifactId>
   <version>${latestVersion}</version>
 </dependency>
@@ -15,7 +15,7 @@ With Maven:
 With Gradle:
 
 ```groovy
-compile(group: 'com.expedia', name: 'graphql-kotlin-schema-generator', version: "$latestVersion")
+compile(group: 'com.expediagroup', name: 'graphql-kotlin-schema-generator', version: "$latestVersion")
 ```
 
 ## Generating a schema
@@ -27,7 +27,7 @@ class Query {
   fun getNumber() = 1
 }
 
-val config = SchemaGeneratorConfig(listOf("com.expedia"))
+val config = SchemaGeneratorConfig(listOf("com.expediagroup"))
 val queries = listOf(TopLevelObject(Query()))
 val schema: GraphQLSchema = toSchema(config = config, queries = queries)
 ```
@@ -48,9 +48,9 @@ The `GraphQLSchema` generated can be used to expose a GraphQL API endpoint.
 
 ### `toSchema`
 
-This function accepts three arguments: `config`, `queries`, and `mutations`. The `queries` and `mutations` are a list of `TopLevelObject`s. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Configuration)
+This function accepts three arguments: `config`, `queries`, and `mutations`. The `queries` and `mutations` are a list of `TopLevelObject`s. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaGroup/graphql-kotlin/wiki/Schema-Generator-Configuration)
 
-You can see the definition for `toSchema` [in the source](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/toSchema.kt)
+You can see the definition for `toSchema` [in the source](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/toSchema.kt)
 
 ### Class `TopLevelObject`
 
