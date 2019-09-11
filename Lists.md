@@ -1,4 +1,4 @@
-Both `kotlin.Array` and `kotlin.collections.List` are automatically mapped to the GraphQL `List` type. Type arguments provided to Kotlin collections are used as the type arguments in the GraphQL `List` type. Kotlin specialized classes representing arrays of Java primitive types without boxing overhead (e.g. `IntArray`) are also supported.
+Both `kotlin.Array` and `kotlin.collections.List` are automatically mapped to the GraphQL `List` type (For unsupported use cases see below). Type arguments provided to Kotlin collections are used as the type arguments in the GraphQL `List` type. Kotlin specialized classes representing arrays of Java primitive types without boxing overhead (e.g. `IntArray`) are also supported.
 
 ```kotlin
 class SimpleQuery {
