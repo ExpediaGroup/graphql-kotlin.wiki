@@ -82,6 +82,8 @@ input WidgetInput {
 
 Please note that only fields are exposed in the input objects. Functions will only be available on the GraphQL output types.
 
+If you know a type will only be used for input types you can call your class `CustomTypeInput`. The library will not append `Input` if the class name already ends with `Input` but that means you can not use this type as output because the schema would have two types with the same name and will be invalid.
+
 ### Optional input fields
 
 Kotlin requires variables/values to be initialized upon their declaration either from the user input OR by providing defaults (even if they are marked as nullable). Therefore in order for GraphQL input field to be optional it needs to be nullable and also specify default Kotlin value.
@@ -90,11 +92,13 @@ Kotlin requires variables/values to be initialized upon their declaration either
     @GraphQLDescription("query with optional input")
     fun doSomethingWithOptionalInput(
             @GraphQLDescription("this field is required") requiredValue: Int,
-            @GraphQLDescription("this field is optional") optionalValue: Int? = null)
+            @GraphQLDescription("this field is optional") optionalValue: Int?)
             = "required value=$requiredValue, optional value=$optionalValue"
 ```
 
 NOTE: Non nullable input fields will always require users to specify the value regardless whether default Kotlin value is provided or not.
+
+NOTE: Even though you could specify a default value in Kotlin `optionalValue: Int? = null`, this will not be used since if no value is provided to the schema `graphql-java` passes null as the value so the Kotlin default value will never be used, like in this argument `optionalList: List<Int>? = emptyList()`, the value will be null if not passed a value by the client.
 
 ### Default values
 
