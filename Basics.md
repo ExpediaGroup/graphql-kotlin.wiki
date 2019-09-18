@@ -1,4 +1,4 @@
-`graphql-kotlin-schema-generator` exposes a function, `toSchema`. You can see the current implementation in [toSchema.kt](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/toSchema.kt).
+`graphql-kotlin-schema-generator` exposes a function, `toSchema`. You can see the current implementation in [toSchema.kt](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expediagroup/graphql/toSchema.kt).
 
 `toSchema` requires a list of objects for queries and mutations to be included in the GraphQL schema.
 
