@@ -50,7 +50,7 @@ The `GraphQLSchema` generated can be used to expose a GraphQL API endpoint.
 
 This function accepts three arguments: `config`, `queries`, and `mutations`. The `queries` and `mutations` are a list of `TopLevelObject`s. See below on why we use this wrapper class. The `config` contains all the extra information you need to pass, including custom hooks, supported packages, and name overrides. See the full documentation [in the wiki](https://github.com/ExpediaGroup/graphql-kotlin/wiki/Schema-Generator-Configuration)
 
-You can see the definition for `toSchema` [in the source](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/toSchema.kt)
+You can see the definition for `toSchema` [in the source](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expediagroup/graphql/toSchema.kt)
 
 ### Class `TopLevelObject`
 
