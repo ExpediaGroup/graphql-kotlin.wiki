@@ -102,4 +102,4 @@ NOTE: Even though you could specify a default value in Kotlin `optionalValue: In
 
 ### Default values
 
-Currently it is not supported. See issue [53](https://github.com/ExpediaDotCom/graphql-kotlin/issues/53) for more details
+Default argument values are currently not supported. See issue [#53](https://github.com/ExpediaGroup/graphql-kotlin/issues/53) for more details
