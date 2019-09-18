@@ -1,4 +1,4 @@
-Both `kotlin.Array` and `kotlin.collections.List` are automatically mapped to the GraphQL `List` type (For unsupported use cases see below). Type arguments provided to Kotlin collections are used as the type arguments in the GraphQL `List` type. Kotlin specialized classes representing arrays of Java primitive types without boxing overhead (e.g. `IntArray`) are also supported.
+Both `kotlin.Array` and `kotlin.collections.List` are automatically mapped to the GraphQL `List` type (for unsupported use cases see below). Type arguments provided to Kotlin collections are used as the type arguments in the GraphQL `List` type. Kotlin specialized classes representing arrays of Java primitive types without boxing overhead (e.g. `IntArray`) are also supported.
 
 ```kotlin
 class SimpleQuery {
@@ -26,7 +26,7 @@ type Query {
 
 ### Primitive Arrays
 
-`graphql-kotlin-schema-generator` supports the following primitive array types without autoboxing overhead. Similarly to the  `kotlin.Array` of objects the underlying type is automatically mapped to GraphQL `List` type.
+`graphql-kotlin-schema-generator` supports the following primitive array types without autoboxing overhead. Similarly to the `kotlin.Array` of objects the underlying type is automatically mapped to GraphQL `List` type.
 
 | Kotlin Type           |
 |-----------------------|
@@ -38,12 +38,10 @@ type Query {
 | `kotlin.CharArray`    |
 | `kotlin.BooleanArray` |
 
-### Unsupported Types
-Since the GraphQL spec only supports `Lists` that do not have the same behaviour restrictions other Collections in Java/Kotlin, we only support explicitly `Lists` and primitive arrays. That means the other following types are not support even though they are "Collections"
+> NOTE: Underlying GraphQL types of primitive arrays will be corresponding to the built-in scalar types or extended scalar types provided by `graphql-java`.
 
-* `List` for input
-  * Since we cannot have interfaces as arguments in GraphQL you must use a supported Kotlin Class for input types
-* `Set` https://github.com/ExpediaDotCom/graphql-kotlin/issues/201
-* `Map`
-* `LinkedList`
-* `Tree`
+### Unsupported Collection Types
+
+Currently GraphQL spec only supports `Lists`. Therefore even though Java and Kotlin support number of other collection types, `graphql-kotlin-schema-generator` only explicitly supports `Lists` and primitive arrays. Other collection types such as `Sets` (see [#201](https://github.com/ExpediaGroup/graphql-kotlin/issues/201)) and arbitrary `Map` data structures are not supported.
+
+Additionally, GraphQL spec does not allow interfaces/union types to be used for a query input arguments which means you can only use lists of concrete GraphQL types as your query input arguments.
