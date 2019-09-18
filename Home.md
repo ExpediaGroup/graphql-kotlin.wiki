@@ -2,11 +2,12 @@ GraphQL Kotlin consists of number of libraries that aim to simplify GraphQL inte
 
 ## 📦 Modules
 
-* [graphql-kotlin-schema-generator](/graphql-kotlin-schema-generator) - Code only GraphQL schema generation for Kotlin
-* [graphql-kotlin-federation](/graphql-kotlin-federation) - Schema generator extension to build federated GraphQL schemas
-* [examples](/examples) - Example apps that use graphql-kotlin libraries to test and demonstrate usages
+* [graphql-kotlin-federation](https://github.com/ExpediaGroup/graphql-kotlin/tree/master/graphql-kotlin-federation) - Schema generator extension to build federated GraphQL schemas
+* [graphql-kotlin-schema-generator](https://github.com/ExpediaGroup/graphql-kotlin/tree/master/graphql-kotlin-schema-generator) - Code only GraphQL schema generation for Kotlin
+* [graphql-kotlin-spring-server](https://github.com/ExpediaGroup/graphql-kotlin/tree/master/graphql-kotlin-spring-server) - Spring Boot auto-configuration library to create GraphQL web app
+* [examples](https://github.com/ExpediaGroup/graphql-kotlin/tree/master/examples) - Example apps that use graphql-kotlin libraries to test and demonstrate usages
 
-If you encounter any problems using this library please open up a new [Issue](https://github.com/ExpediaDotCom/graphql-kotlin/issues)
+If you encounter any problems using this library please open up a new [Issue](https://github.com/ExpediaGroup/graphql-kotlin/issues)
 
 
 ***
