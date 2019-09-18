@@ -17,6 +17,5 @@ type Query {
 }
 ```
 
-You can also use this to retrieve arguments and query information from higher up the query chain. You can see a working example in the `graphql-kotlin-spring-example` module:
-https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-spring-example/src/main/kotlin/com/expedia/graphql/sample/query/EnvironmentQuery.kt#L7
+You can also use this to retrieve arguments and query information from higher up the query chain. You can see a working example in the `graphql-kotlin-spring-example` module [[link](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/examples/spring/src/main/kotlin/com/expediagroup/graphql/sample/query/EnvironmentQuery.kt#L32)].
 
