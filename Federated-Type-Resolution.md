@@ -19,7 +19,7 @@ query ($_representations: [_Any!]!) {
 
 ### Federated Type Resolver
 
-In order to simplify the integrations, `graphql-kotlin-federation` provides default `_entities` query resolver that relies on [FederatedTypeRegistry](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expedia/graphql/federation/FederatedTypeRegistry.kt) to retrieve [FederatedTypeResolver](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expedia/graphql/federation/FederatedTypeResolver.kt) that is used to resolve target object. When configuring the federated schema generator hooks you have to explicitly provide those resolver mappings to the configuration.
+In order to simplify the integrations, `graphql-kotlin-federation` provides default `_entities` query resolver that relies on [FederatedTypeRegistry](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expediagroup/graphql/federation/execution/FederatedTypeRegistry.kt) to retrieve [FederatedTypeResolver](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-federation/src/main/kotlin/com/expediagroup/graphql/federation/execution/FederatedTypeResolver.kt) that is used to resolve target object. When configuring the federated schema generator hooks you have to explicitly provide those resolver mappings to the configuration.
 
 `FederatedTypeResolver` accepts a list of representations of the target types which should be resolved in the same order as they were specified in the list of representations. Each passed in representation should either be resolved to a target entity or NULL if entity cannot be resolved.
 
