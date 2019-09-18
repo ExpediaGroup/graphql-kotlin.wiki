@@ -1,17 +1,20 @@
-`graphql-kotlin-schema-generator` can directly map most Kotlin "primitive" types to standard GraphQL scalar types:
+`graphql-kotlin-schema-generator` can directly map most Kotlin "primitive" types to standard GraphQL scalar types or extended scalar types provided by `graphql-java`.
 
 | Kotlin Type         | GraphQL Type |
 |---------------------|--------------|
 | `kotlin.Int`        | `Int`        |
+| `kotlin.Float`      | `Float`      |
+| `kotlin.String`     | `String`     |
+| `kotlin.Boolean`    | `Boolean`    |
+| | **Extended GraphQL Types**       |
 | `kotlin.Long`       | `Long`       |
 | `kotlin.Short`      | `Short`      |
-| `kotlin.Float`      | `Float`      |
 | `kotlin.Double`     | `Float`      |
 | `kotlin.BigInteger` | `BigInteger` |
 | `kotlin.BigDecimal` | `BigDecimal` |
 | `kotlin.Char`       | `Char`       |
-| `kotlin.String`     | `String`     |
-| `kotlin.Boolean`    | `Boolean`    |
+
+> NOTE: Extended GraphQL scalar types provided by `graphql-java` are generated as custom scalar types. When using those custom scalar types your GraphQL clients will have to know how to correctly parse and serialize them. See `graphql-java` [documentation](https://www.graphql-java.com/documentation/v13/scalars/) for more details.
 
 ## ID
 
