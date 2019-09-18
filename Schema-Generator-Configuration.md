@@ -1,7 +1,7 @@
-The `toSchema` method requires a [`SchemaGeneratorConfig`](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/SchemaGeneratorConfig.kt) object. It has some default settings but you can override them and add custom behaviours for generating your schema.
+`graphql-kotlin-schema-generator` provides a single function, `toSchema,` to generate a schema from Kotlin objects. This function accepts four arguments: config, queries, mutations and subscriptions. The queries, mutations and subscriptions are a list of [TopLevelObjects](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expediagroup/graphql/TopLevelObject.kt) and will be used to generate corresponding GraphQL root types. The [config](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expediagroup/graphql/SchemaGeneratorConfig.kt) contains all the extra information you need to pass, including custom hooks, supported packages and name overrides. `SchemaGeneratorConfig` has some default settings but you can override them and add custom behaviors for generating your schema.
 
 
-* `supportedPackages` [Required] - Scope the Kotlin classes that are valid for reflection
-* `topLevelNames` [Optional] - Set the name of the top level fields
-* `hooks` [Optional] - Set custom behaviours for generating the schema. See [Schema Generator Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks)
-* `dataFetcherFactory` [Optional] - Sets custom behavior for data fetchers
+* `supportedPackages` **[Required]** - List of Kotlin packages that can contain schema objects. Limits the scope of packages that can be scanned using reflections.
+* `topLevelNames` _[Optional]_ - Set the name of the top level GraphQL fields, defaults to `Query`, `Mutation` and `Subscription`
+* `hooks` _[Optional]_ - Set custom behaviors for generating the schema, see [Schema Generator Hooks](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Schema-Generator-Hooks) for details.
+* `dataFetcherFactory` _[Optional]_ - Sets custom behavior for generating data fetchers
