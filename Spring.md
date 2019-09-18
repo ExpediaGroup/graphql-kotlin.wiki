@@ -48,6 +48,16 @@ type Widget {
 
 All^ beans created by `graphql-kotlin-spring-server` are conditionally created. If any of the target beans are created in the application context, auto-configuration will back off.
 
+Conditionally generated beans
+* **SchemaGeneratorConfig** - schema generation configuration information, see [wiki](https://github.com/ExpediaGroup/graphql-kotlin/wiki/Schema-Generator-Configuration) for details
+* **GraphQLSchema** - GraphQL schema generated based on the schema generator configuration and  `Query`, `Mutation` and `Sbuscription` objects available in the application context
+* **DataFetcherExceptionHandler** - GraphQL exception handler used from the various execution strategies, defaults to [KotlinDataFetcherExceptionHandler](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-spring-server/src/main/kotlin/com/expediagroup/graphql/spring/exception/KotlinDataFetcherExceptionHandler.kt) 
+* **GraphQL** - `graphql-java` GraphQL query execution engine generated using `GraphQLSchema` with default async execution strategies. GraphQL engine can be customized by optionally providing [Instrumentation](https://www.graphql-java.com/documentation/v13/instrumentation/), [ExecutionIdProvider](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/execution/ExecutionIdProvider.java) and [PreparsedDocumentProvider](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/execution/preparsed/PreparsedDocumentProvider.java) in the application context.
+* **QueryHandler** - handler invoked from GraphQL query route that executes the incoming request, defaults to [SimpleQueryHandler](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-spring-server/src/main/kotlin/com/expediagroup/graphql/spring/execution/QueryHandler.kt)
+* **GraphQLContextFactory** - factory used by context WebFilter to generate GraphQL context based on the incoming request. GraphQL context can be any object. Defaults to empty [GraphQLContext](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/GraphQLContext.java)
+* **SubscriptionHandler** - web socket handler for executing GraphQL subscriptions, defaults to [SimpleSubscriptionHandler](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-spring-server/src/main/kotlin/com/expediagroup/graphql/spring/execution/SubscriptionHandler.kt#L49)
+* **WebSocketHandlerAdapter** - [see Spring documentation](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/reactive/socket/server/support/WebSocketHandlerAdapter.html) 
+
 > ^ Following beans are currently automatically created and cannot be disabled: 
 >  * web filter for generating and populating GraphQL context
 >  * default routes for GraphQL queries/mutations and SDL endpoint
