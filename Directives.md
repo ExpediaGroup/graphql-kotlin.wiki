@@ -2,7 +2,7 @@ GraphQL directives can be used to transform the schema types, fields and argumen
 
 ## Default Directives
 
-`@deprecated` - schema directive used to represent deprecated portion of the schema. See [@Deprecated](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Fields#deprecating-fields) annotation documentation for more details
+`@deprecated` - schema directive used to represent deprecated portion of the schema. See [@Deprecated](https://github.com/ExpediaGroup/graphql-kotlin/wiki/Fields#deprecating-fields) annotation documentation for more details
 
 ```graphql
 type Query {
@@ -89,7 +89,7 @@ class LowercaseSchemaDirectiveWiring : KotlinSchemaDirectiveWiring {
 }
 ```
 
-While you can manually apply all the runtime wirings to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [KotlinDirectiveWiringFactory](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expedia/graphql/directives/KotlinDirectiveWiringFactory.kt) to simplify the integrations. `KotlinDirectiveWiringFactory` accepts a mapping of directives to corresponding wirings or could be extended to provide the wirings through `KotlinDirectiveWiringFactory#getSchemaDirectiveWiring` that accepts `KotlinSchemaDirectiveEnvironment`.
+While you can manually apply all the runtime wirings to the corresponding GraphQL types directly in `SchemaGeneratorHooks#onRewireGraphQLType`, we recommend the usage of our [KotlinDirectiveWiringFactory](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/main/kotlin/com/expediagroup/graphql/directives/KotlinDirectiveWiringFactory.kt) to simplify the integrations. `KotlinDirectiveWiringFactory` accepts a mapping of directives to corresponding wirings or could be extended to provide the wirings through `KotlinDirectiveWiringFactory#getSchemaDirectiveWiring` that accepts `KotlinSchemaDirectiveEnvironment`.
 
 
 ```kotlin
@@ -108,7 +108,7 @@ While providing directives on different schema elements you will be able to modi
 
 **NOTE: `graphql-kotlin` prioritizes manual wiring mappings over the wirings provided by the `KotlinDirectiveWiringFactory#getSchemaDirectiveWiring`. This is a different behavior than `graphql-java` which will first attempt to use `WiringFactory` and then fallback to manual overrides.**
  
-For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaDotCom/graphql-kotlin/tree/master/graphql-kotlin-spring-example). 
+For more details please refer to the example usage of directives in our [example app](https://github.com/ExpediaGroup/graphql-kotlin/tree/master/examples/spring). 
 
 ## Directive Chaining
 
