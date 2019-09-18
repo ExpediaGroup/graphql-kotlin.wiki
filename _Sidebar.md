@@ -36,7 +36,7 @@
 * [Async Models](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Asynchronous-Models)
 * [Subscriptions](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Subscriptions)
 ### Server
-* [Spring](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Spring)
+* [Spring](https://github.com/ExpediaGroup/graphql-kotlin/wiki/Spring-Server)
   * [Configuration](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Spring-Configuration)
 ### Examples
 * [Demo of how to use the libraries](https://github.com/ExpediaDotCom/graphql-kotlin/wiki/Examples)
