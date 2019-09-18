@@ -85,4 +85,4 @@ type Query {
 }
 ```
 
-You can find additional example on how to configure the hooks in our [unit tests](https://github.com/ExpediaDotCom/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/test/kotlin/com/expedia/graphql/generator/SchemaGeneratorAsyncTests.kt#L19).
+You can find additional example on how to configure the hooks in our [unit tests](https://github.com/ExpediaGroup/graphql-kotlin/blob/master/graphql-kotlin-schema-generator/src/test/kotlin/com/expediagroup/graphql/generator/SchemaGeneratorAsyncTests.kt).
