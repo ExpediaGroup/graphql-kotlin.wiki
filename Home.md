@@ -4,6 +4,8 @@ The wiki is in the process of being deprecated and moved to our new docs site: h
 
 Please create a PR to update the documentation under `/docs`
 
+## GraphQL Kotlin
+
 
 GraphQL Kotlin consists of number of libraries that aim to simplify GraphQL integration for Kotlin applications.
 
